@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Welton Barbosa | Leadership Consultant, Keynote Speaker &amp; Author of The Hobby Advantage</title>
-<meta name="description" content="Welton Barbosa is a leadership consultant, executive coach and keynote speaker, and the author of The Hobby Advantage: Why the Best Leaders Are Made Somewhere Else. Executive coaching, high-performance team programs and leadership keynotes.">
+<meta name="description" content="Welton Barbosa is a leadership consultant, executive coach and keynote speaker, and the author of The Hobby Advantage: Why the Best Leaders Are Made Somewhere Else. Executive coaching, high-performance team programs and leadership keynotes in Dublin, Oslo and across Europe.">
 <meta name="author" content="Welton Barbosa">
 <meta name="robots" content="index, follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,6 +47,24 @@
    "sameAs": [
     "https://www.linkedin.com/in/weltonluizbarbosa/",
     "https://www.instagram.com/thehobbyadvantage/"
+   ],
+   "workLocation": [
+    {
+     "@type": "City",
+     "name": "Dublin",
+     "containedInPlace": {
+      "@type": "Country",
+      "name": "Ireland"
+     }
+    },
+    {
+     "@type": "City",
+     "name": "Oslo",
+     "containedInPlace": {
+      "@type": "Country",
+      "name": "Norway"
+     }
+    }
    ]
   },
   {
@@ -124,6 +142,28 @@
    "sameAs": [
     "https://www.instagram.com/thehobbyadvantage/",
     "https://www.linkedin.com/in/weltonluizbarbosa/"
+   ],
+   "areaServed": [
+    {
+     "@type": "City",
+     "name": "Dublin",
+     "containedInPlace": {
+      "@type": "Country",
+      "name": "Ireland"
+     }
+    },
+    {
+     "@type": "City",
+     "name": "Oslo",
+     "containedInPlace": {
+      "@type": "Country",
+      "name": "Norway"
+     }
+    },
+    {
+     "@type": "Continent",
+     "name": "Europe"
+    }
    ]
   },
   {
@@ -139,211 +179,14 @@
  ]
 }
 </script>
-<style>
-/* Layout: navy book-jacket hero → the idea + hobby picker (the one bold moment) → services → about → launch list & inquiry. Brand navy + cover gold. */
-:root{
-  --paper:#F4F6F9; --surface:#FFFFFF; --ink:#0D1832; --muted:#4E5A72; --line:#D9DEE7;
-  --gold:#B8862A; --gold-soft:#F3E7CC; --navy:#0D1832; --on-navy:#EEF1F6; --on-navy-muted:#AEB8CB;
-  --focus:#2F6FEB; --logo-filter:none;
-  --f-display:"Cormorant", "Iowan Old Style", Georgia, serif;
-  --f-label:"Barlow Condensed", "Arial Narrow", sans-serif;
-  --f-body:"Figtree", -apple-system, "Segoe UI", sans-serif;
-  --wrap:1160px;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#0A1122; --surface:#111B31; --ink:#E9EDF4; --muted:#A3AEC3; --line:#24304A;
-  --gold:#D9AE55; --gold-soft:#2A2615; --navy:#0D1832; --on-navy:#EEF1F6; --on-navy-muted:#AEB8CB;
-  --focus:#7FA8FF; --logo-filter:brightness(0) invert(1); color-scheme:dark}}
-:root[data-theme="dark"]{
-  --paper:#0A1122; --surface:#111B31; --ink:#E9EDF4; --muted:#A3AEC3; --line:#24304A;
-  --gold:#D9AE55; --gold-soft:#2A2615; --navy:#0D1832; --on-navy:#EEF1F6; --on-navy-muted:#AEB8CB;
-  --focus:#7FA8FF; --logo-filter:brightness(0) invert(1); color-scheme:dark}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--f-body);-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
-h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.01em}
-h2{font-size:clamp(2.2rem,4.4vw,3.4rem)}
-h3{font-size:1.65rem}
-p{margin:0}
-.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.label{font:600 .82rem/1 var(--f-label);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.lede{font-size:1.15rem;color:var(--muted);max-width:60ch}
-section{padding-block:clamp(64px,9vw,112px)}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:.5em;font:600 1rem/1 var(--f-label);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:1em 1.5em;border-radius:2px;border:1.5px solid transparent;cursor:pointer;transition:transform .15s,background .15s,color .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn-gold{background:var(--gold);color:#0D1832}
-.btn-gold:hover{background:#E2BB66}
-.btn-line{border-color:currentColor;background:transparent}
-.btn-ink{background:var(--ink);color:var(--paper)}
-
-/* header */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:80px}
-.logo img{height:31px;width:auto;display:block;filter:var(--logo-filter)}
-.nav{display:flex;align-items:center;gap:28px}
-.nav a{font:500 .95rem/1 var(--f-label);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
-.nav a:hover{color:var(--ink)}
-.nav .btn{padding:.8em 1.1em;color:var(--paper)}
-@media (max-width:860px){.nav a:not(.btn){display:none}.logo img{height:23px}}
-@media (max-width:420px){.nav .btn{font-size:.85rem;padding:.75em .9em}}
-
-/* hero */
-.hero{background:var(--navy);color:var(--on-navy);padding-block:clamp(48px,7vw,88px);overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,5vw,72px);align-items:center}
-.hero-copy{min-width:0;display:grid;gap:24px}
-.hero h1{font-size:clamp(2.8rem,6.2vw,5.2rem);font-weight:600}
-.hero h1 em{font-style:italic;color:var(--gold);font-weight:500}
-.hero .lede{color:var(--on-navy-muted)}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
-.pillars-strip{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 .9rem/1 var(--f-label);letter-spacing:.18em;text-transform:uppercase;color:var(--on-navy-muted);padding-top:20px;border-top:1px solid rgba(255,255,255,.14)}
-.pillars-strip b{color:#D9AE55;font-weight:600}
-.hero-art{position:relative;min-width:0}
-.hero-art img{width:100%;height:auto;display:block;border-radius:3px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
-.hero-art .tag{position:absolute;left:-14px;bottom:24px;background:#D9AE55;color:#0D1832;font:600 .85rem/1 var(--f-label);letter-spacing:.14em;text-transform:uppercase;padding:10px 14px;border-radius:2px}
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-art{order:-1}.hero-art .tag{left:12px}}
-
-/* idea + picker */
-.idea-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:end;margin-bottom:48px}
-.idea-head > *{min-width:0}
-.idea-head .lede{font-size:1.1rem}
-@media (max-width:860px){.idea-head{grid-template-columns:1fr}}
-.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.pillar{background:var(--surface);padding:28px 24px;display:grid;gap:10px;align-content:start;transition:background .25s}
-.pillar h3{font-size:1.9rem;transition:color .25s}
-.pillar p{color:var(--muted);font-size:.98rem}
-.pillar .count{font:500 .8rem/1 var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.pillar.on{background:var(--gold-soft)}
-.pillar.on h3{color:var(--gold)}
-@media (max-width:860px){.pillars{grid-template-columns:1fr 1fr}}
-
-.picker{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
-@media (max-width:860px){.picker{grid-template-columns:1fr}}
-.picker h3{font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:10px}
-.picker .sub{color:var(--muted);margin-bottom:22px}
-.chips{display:grid;gap:18px}
-.chip-row{display:flex;flex-wrap:wrap;gap:8px}
-.chip-part{display:block;font:600 .78rem/1 var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.chip{font:500 1rem/1 var(--f-body);padding:.7em 1.05em;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,color .15s}
-.chip:hover{border-color:var(--gold)}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.result{background:var(--navy);color:var(--on-navy);padding:clamp(28px,4vw,44px);border-radius:3px;display:grid;gap:20px;min-height:100%}
-.result .r-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.result .r-name{font:600 clamp(2.2rem,4vw,3rem)/1 var(--f-display)}
-.result .r-pillar{font:600 .85rem/1 var(--f-label);letter-spacing:.16em;text-transform:uppercase;background:#D9AE55;color:#0D1832;padding:8px 12px;border-radius:2px}
-.result dl{margin:0;display:grid;gap:16px}
-.result dt{font:600 .8rem/1 var(--f-label);letter-spacing:.16em;text-transform:uppercase;color:#D9AE55;margin-bottom:6px}
-.result dd{margin:0;font-size:1.08rem;color:var(--on-navy)}
-.result .r-foot{font-size:.92rem;color:var(--on-navy-muted);border-top:1px solid rgba(255,255,255,.14);padding-top:16px}
-.result .r-foot a{color:#D9AE55}
-.result{position:relative;overflow:hidden}
-.r-timer{position:absolute;left:0;bottom:0;height:3px;width:0;background:#D9AE55;animation:timer 10s linear forwards}
-@keyframes timer{to{width:100%}}
-.fade{animation:fade .35s ease}
-@keyframes fade{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
-
-/* services */
-.services{background:var(--surface);border-block:1px solid var(--line)}
-.svc-head{display:grid;gap:14px;margin-bottom:48px;max-width:720px}
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-@media (max-width:960px){.svc-grid{grid-template-columns:1fr;max-width:640px}}
-.svc{display:grid;grid-template-rows:auto 1fr;background:var(--paper);border:1px solid var(--line);border-radius:3px;overflow:hidden}
-.svc img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;max-width:100%}
-.svc-body{padding:26px 24px 28px;display:grid;gap:14px;grid-template-rows:auto auto 1fr auto}
-.svc .for{font-size:.92rem;color:var(--muted)}
-.svc .for b{color:var(--ink);font-weight:600}
-.svc p.desc{color:var(--muted)}
-.svc .more{font:600 .95rem/1 var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);text-decoration:none;background:none;border:0;padding:0;cursor:pointer;justify-self:start}
-.svc .more:hover{text-decoration:underline}
-.steps{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s;list-style:none;padding:0}
-.steps li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;counter-increment:s}
-.steps li::before{content:counter(s);font:600 2.4rem/1 var(--f-display);color:var(--gold);min-width:1ch}
-.steps b{display:block;font-weight:600;margin-bottom:2px}
-.steps span{color:var(--muted);font-size:.96rem}
-@media (max-width:860px){.steps{grid-template-columns:1fr}}
-
-/* about */
-.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,80px);align-items:center}
-.about .wrap > *{min-width:0}
-@media (max-width:860px){.about .wrap{grid-template-columns:1fr}}
-.portrait{position:relative;padding:14px;border:1.5px solid var(--gold);border-radius:4px}
-.portrait img{width:100%;max-width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:2px}
-.about-copy{display:grid;gap:20px}
-.about-copy p{color:var(--muted);max-width:60ch}
-.quote{font:500 italic clamp(1.6rem,2.6vw,2.1rem)/1.25 var(--f-display);color:var(--ink);border-left:2px solid var(--gold);padding-left:20px;margin:8px 0}
-
-/* contact */
-.contact{background:var(--navy);color:var(--on-navy)}
-.contact .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,80px)}
-.contact .wrap > *{min-width:0}
-@media (max-width:900px){.contact .wrap{grid-template-columns:1fr}}
-.contact .lede{color:var(--on-navy-muted)}
-.contact .label{color:#D9AE55}
-.launch{display:grid;gap:18px;align-content:start}
-.launch-box{margin-top:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);padding:24px;border-radius:3px;display:grid;gap:14px}
-form{display:grid;gap:16px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media (max-width:520px){.row{grid-template-columns:1fr}}
-.field{display:grid;gap:6px;min-width:0}
-.field label{font:600 .8rem/1 var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy-muted)}
-.field input,.field select,.field textarea{font:400 1rem/1.4 var(--f-body);color:#0D1832;background:#F4F6F9;border:1px solid transparent;border-radius:2px;padding:.8em .9em;width:100%}
-.field textarea{min-height:130px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #D9AE55;outline-offset:1px}
-.check{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--on-navy-muted)}
-.check input{margin-top:.3em;accent-color:#D9AE55}
-.inquiry{background:var(--surface);color:var(--ink);padding:clamp(24px,4vw,40px);border-radius:3px;display:grid;gap:20px}
-.inquiry .field label{color:var(--muted)}
-.inquiry .field input,.inquiry .field select,.inquiry .field textarea{background:var(--paper);border-color:var(--line);color:var(--ink)}
-.inquiry .hint{font-size:.9rem;color:var(--muted)}
-.sent{display:grid;gap:12px;padding:18px;border-radius:3px;background:var(--gold-soft);color:var(--ink);font-size:.95rem}
-.launch-box .sent{background:rgba(217,174,85,.14);color:var(--on-navy)}
-.sent pre{white-space:pre-wrap;font:400 .9rem/1.5 var(--f-body);margin:0;max-height:180px;overflow:auto;background:var(--surface);color:var(--ink);padding:12px;border-radius:2px}
-.addr{font-weight:600;user-select:all}
-
-
-/* social links */
-.about-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
-.social{display:flex;flex-wrap:wrap;gap:18px}
-.social a{display:inline-flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;font:600 .9rem/1 var(--f-label);letter-spacing:.12em;text-transform:uppercase}
-.social a:hover{color:var(--gold)}
-.social svg{flex:none}
-.social-sm a{font-size:.82rem}
-/* footer */
-footer{padding-block:40px;border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;color:var(--muted);font-size:.92rem}
-footer .logo img{height:25px}
-footer nav{display:flex;flex-wrap:wrap;gap:20px}
-footer nav a{text-decoration:none}
-footer nav a:hover{color:var(--ink)}
-
-/* Site extras */
-html,body{margin:0}
-img{max-width:100%}
-.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
-.form-status{margin:0;font-size:.92rem;color:#E5736B}
-.inquiry .form-status{color:#B3261E}
-.field [aria-invalid="true"],.check input[aria-invalid="true"]{outline:2px solid #E5736B;outline-offset:1px}
-button[disabled]{opacity:.6;cursor:progress}
-.sent p{margin:0}
-</style>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Welton Barbosa, home"><img src="img/logo.png" alt="Welton Barbosa"></a>
-    <nav class="nav" aria-label="Main">
-      <a href="#book">The Book</a>
-      <a href="#consulting">Consulting</a>
-      <a href="#about">About</a>
-      <a class="btn btn-ink" href="#contact">Book a consultation</a>
-    </nav>
+    <a class="logo" href="/" aria-label="Welton Barbosa, home"><img src="/img/logo.png" alt="Welton Barbosa" width="900" height="130"></a>
+    <nav class="nav" aria-label="Main"><a href="/#book">The Book</a><a href="/consulting/">Consulting</a><a href="/speaking/">Speaking</a><a href="/about/">About</a><a href="/articles/">Articles</a><a class="btn btn-ink" href="/#contact">Book a consultation</a></nav>
   </div>
 </header>
 
@@ -403,7 +246,7 @@ button[disabled]{opacity:.6;cursor:progress}
       <div class="svc-head">
         <span class="label">Consulting &amp; speaking</span>
         <h2 id="h-svc">Leadership consulting for high-performing, creative teams.</h2>
-        <p class="lede">Executive coaching, team development and keynote speaking by Welton Barbosa: the ideas in the book, applied to your leaders, your team and your next event.</p>
+        <p class="lede">Executive coaching, team development and keynote speaking by Welton Barbosa for organizations in Dublin, Oslo and across Europe: the ideas in the book, applied to your leaders, your team and your next event.</p>
       </div>
       <div class="svc-grid">
         <article class="svc">
@@ -412,7 +255,7 @@ button[disabled]{opacity:.6;cursor:progress}
             <h3>Executive Leadership Coaching</h3>
             <p class="for"><b>For</b> corporate leaders</p>
             <p class="desc">A structured program to sharpen decision-making, communication, team engagement and leadership effectiveness. Sessions are built around your goals, with progress assessments and practical action plans.</p>
-            <button class="more" type="button" data-svc="Executive Leadership Coaching">Request a discovery call →</button>
+            <div class="svc-links"><button class="more" type="button" data-svc="Executive Leadership Coaching">Request a discovery call →</button><a href="/consulting/">About coaching</a></div>
           </div>
         </article>
         <article class="svc">
@@ -421,7 +264,7 @@ button[disabled]{opacity:.6;cursor:progress}
             <h3>High-Performance Teams</h3>
             <p class="for"><b>For</b> leadership and project teams</p>
             <p class="desc">A team development program for collaboration, accountability, creativity and engagement. It can include team assessments, facilitated sessions, communication practices and measurable performance goals.</p>
-            <button class="more" type="button" data-svc="High-Performance Teams">Get a program outline →</button>
+            <div class="svc-links"><button class="more" type="button" data-svc="High-Performance Teams">Get a program outline →</button><a href="/consulting/">About team programs</a></div>
           </div>
         </article>
         <article class="svc">
@@ -430,7 +273,7 @@ button[disabled]{opacity:.6;cursor:progress}
             <h3>Leadership Keynote</h3>
             <p class="for"><b>For</b> conferences, offsites and associations</p>
             <p class="desc">An energizing keynote drawn from The Hobby Advantage: creativity, engagement, purposeful performance and building teams that achieve more. Tailored to your audience and goals.</p>
-            <button class="more" type="button" data-svc="Leadership Keynote">Check availability →</button>
+            <div class="svc-links"><button class="more" type="button" data-svc="Leadership Keynote">Check availability →</button><a href="/speaking/">About the keynote</a></div>
           </div>
         </article>
       </div>
@@ -449,11 +292,21 @@ button[disabled]{opacity:.6;cursor:progress}
       <div class="about-copy">
         <span class="label">Author &amp; researcher</span>
         <h2 id="h-about">Meet Welton Barbosa</h2>
-        <p>Welton Barbosa is an author, researcher and leadership consultant. He works with executives and teams who want to think boldly, work creatively and perform at their best.</p>
+        <p>Welton Barbosa is an author, researcher and leadership consultant. He works with executives and teams in Dublin, Oslo and across Europe who want to think boldly, work creatively and perform at their best.</p>
         <p>His research for The Hobby Advantage looks at how the pursuits people love outside work shape the way they lead inside it, and how organizations can put that advantage to use.</p>
         <p class="quote">Discipline, perspective, resilience and purpose. Built outside the boardroom.</p>
+        <p><a href="/about/" style="color:var(--gold)">Read more about Welton →</a></p>
         <div class="about-actions"><a class="btn btn-ink" href="#contact">Start a conversation</a><div class="social"><a href="https://www.linkedin.com/in/weltonluizbarbosa/" target="_blank" rel="noopener me" aria-label="Welton Barbosa on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/thehobbyadvantage/" target="_blank" rel="noopener me" aria-label="The Hobby Advantage on Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></div></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ARTICLES -->
+  <section class="home-articles alt" aria-labelledby="h-articles">
+    <div class="wrap">
+      <div class="section-head"><span class="label">Articles</span><h2 id="h-articles">Ideas from the book</h2></div>
+      <div class="article-list"><article class="article-item"><h3><a href="/articles/why-the-best-leaders-are-made-somewhere-else/">Why the best leaders are made somewhere else</a></h3><p>Leadership skills are often built far from the office. Welton Barbosa on how serious hobbies train discipline, perspective, resilience and purpose.</p></article><article class="article-item"><h3><a href="/articles/learning-to-see-photography-music-climbing/">Learning to see: what photography, music and climbing teach leaders</a></h3><p>The first part of The Hobby Advantage is about attention. How photography, music and climbing train leaders to notice what others miss.</p></article><article class="article-item"><h3><a href="/articles/when-others-enter-the-scene-tennis-cycling-sailing/">When others enter the scene: leadership lessons from tennis, cycling and sailing</a></h3><p>The second part of The Hobby Advantage looks at what changes once other people are involved: reading the other side, sharing the load and working as a crew.</p></article></div>
+      <p style="margin-top:24px"><a class="btn btn-line" href="/articles/">All articles</a></p>
     </div>
   </section>
 
@@ -509,10 +362,10 @@ button[disabled]{opacity:.6;cursor:progress}
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Back to top"><img src="img/logo.png" alt="Welton Barbosa"></a>
-    <nav aria-label="Footer"><a href="#book">The Book</a><a href="#consulting">Consulting</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <a class="logo" href="/" aria-label="Back to home"><img src="/img/logo.png" alt="Welton Barbosa" width="900" height="130"></a>
+    <nav aria-label="Footer"><a href="/#book">The Book</a><a href="/consulting/">Consulting</a><a href="/speaking/">Speaking</a><a href="/about/">About</a><a href="/articles/">Articles</a><a href="/#contact">Contact</a></nav>
     <div class="social social-sm"><a href="https://www.linkedin.com/in/weltonluizbarbosa/" target="_blank" rel="noopener me" aria-label="Welton Barbosa on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/thehobbyadvantage/" target="_blank" rel="noopener me" aria-label="The Hobby Advantage on Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></div>
-    <span>© 2026 Welton Barbosa · Leadership consultant, keynote speaker and author</span>
+    <span>© 2026 Welton Barbosa · Leadership consultant, keynote speaker and author · Dublin · Oslo · Europe</span>
   </div>
 </footer>
 
