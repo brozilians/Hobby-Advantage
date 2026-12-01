@@ -16,7 +16,7 @@ const CONFIG = {
   senderName: 'Welton Barbosa',
 
   // Your website address, used for links in emails and on the unsubscribe page.
-  siteUrl: 'https://weltonbarbosa.com',
+  siteUrl: 'https://thehobbyadvantage.com',
 
   // Required by anti-spam law (CAN-SPAM) at the bottom of every newsletter. A PO box is fine.
   mailingAddress: 'REPLACE WITH YOUR MAILING ADDRESS',
