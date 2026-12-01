@@ -8,10 +8,10 @@ const HOBBIES = [
   {n:"Running", part:2, p:"Discipline", out:"Progress comes from the runs you do on days you don't feel like it.", work:"Consistency is what makes a leader trustworthy. People rely on what you do every week."},
   {n:"Football", part:2, p:"Purpose", out:"Eleven players, one goal. The assist matters as much as the shot.", work:"Shared goals turn talented individuals into a team that wins together."},
   {n:"Snowboarding", part:2, p:"Perspective", out:"Look down the slope, not at your board, and the turns take care of themselves.", work:"Keep your eyes on where the team is going, not on today's bumps."},
-  {n:"Weightlifting", part:2, p:"Discipline", out:"Strength is built in small, tracked increments. Nobody adds 50 kilos overnight.", work:"Set measurable goals, track them honestly, and let small gains compound."},
+  {n:"Strength training", part:2, p:"Discipline", out:"Strength is built between sessions. An effort can leave you tired without leaving you more capable.", work:"Know what the work is building, track it honestly, and leave room to recover."},
   {n:"Surfing", part:2, p:"Resilience", out:"You fall far more often than you ride. Surfers paddle back out without drama.", work:"Treat setbacks as reps. Teams take their cue from how quickly the leader recovers."}
 ];
-const PARTS = ["Learning to see", "When others enter the scene", "Sustaining ambition over time"];
+const PARTS = ["Learning to see", "Learning with others", "Learning to last"];
 
 const chips = document.getElementById("chips");
 const result = document.getElementById("result");
