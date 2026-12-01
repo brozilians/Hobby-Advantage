@@ -96,7 +96,7 @@ document.querySelectorAll(".svc .more").forEach(b => b.addEventListener("click",
 
 /* ---------- Forms → Google Sheet (see SETUP.md) ---------- */
 // Paste the web app URL from Google Apps Script between the quotes.
-const FORM_ENDPOINT = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbwzDPZtyzXfCXqRqCEyV7KIwcS0Cz9fIDjcullZGWUS50NzSShk6kahWgAfeLYTpJTUkQ/exec";
 
 function check(form) {
   let first = null;
