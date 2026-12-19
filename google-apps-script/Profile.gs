@@ -50,7 +50,7 @@ function setup() {
 /* ---------------------------------------------------------------- web app */
 
 function doGet() {
-  return json_({ ok: true, service: 'The Hobby Advantage Profile' });
+  return json_({ ok: true, service: 'The Hobby Advantage Profile', version: 3 });
 }
 
 /** Note: Google reserves the parameter names "c" and "sid". Requests that use them never reach this script. */
@@ -87,24 +87,22 @@ function answer_(p) {
     if (state !== 'open') return { ok: false, reason: state, error: 'This form is not open.' };
   }
 
-  if (form && form.links) {
-    const lock = LockService.getScriptLock();
-    lock.waitLock(25000);
-    try {
-      if (nonce && cache.get(nonce)) return { ok: true };
+  // One at a time: answers that arrive in the same second would otherwise overwrite each other.
+  const lock = LockService.getScriptLock();
+  lock.waitLock(28000);
+  try {
+    if (nonce && cache.get(nonce)) return { ok: true };
+    if (form && form.links) {
       const link = findLink_(form.id, p.t);
       if (!link) return { ok: false, reason: 'badlink', error: 'This personal link is not valid.' };
       if (link.used) return { ok: false, reason: 'used', error: 'This personal link has already been used.' };
       sheet_(TABS.links).getRange(link.row, 3).setValue('Yes');
-      saveAnswer_(form.id, a);
-      if (nonce) cache.put(nonce, '1', 21600);
-      SpreadsheetApp.flush();
-    } finally {
-      lock.releaseLock();
     }
-  } else {
     saveAnswer_(form ? form.id : '', a);
+    SpreadsheetApp.flush();   // written for good before the next answer gets its turn
     if (nonce) cache.put(nonce, '1', 21600);
+  } finally {
+    lock.releaseLock();
   }
   return { ok: true };
 }

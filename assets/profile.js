@@ -105,7 +105,7 @@ async function send(){
   if(!TEAM&&store.get(PUBLIC_KEY)){status('You have already taken part on this device, so this round was not stored again.');return}
   sending=sending||Object.assign({type:'answer',a:S.a.join(','),n:nonce()},TEAM?{code:TEAM.code,t:TOKEN}:{});
   status(TEAM?'Adding your answers to the team result…':'Saving your answers anonymously…');
-  const out=await api(sending,4);
+  const out=await api(sending,6);
   if(out.ok){sending=null;store.set(TEAM?'hap-team-'+TEAM.code:PUBLIC_KEY,'1');
     status(TEAM?'Your answers were added anonymously to the result for '+TEAM.team+'. Only you can see this page, so download your PDF if you want to keep it.':'Your answers were saved anonymously. Thank you.');return}
   if(out.reason==='closed'){sending=null;status('The form for '+TEAM.team+' closed before you finished, so your answers were not added. Your own profile is below.');return}

@@ -157,7 +157,14 @@ function inquiry_(p) {
   if (!EMAIL_RE.test(email)) return { ok: false, error: 'Enter a valid work email.' };
   if (!details) return { ok: false, error: 'Tell Welton a little about your project.' };
 
-  sheet_(TABS.inquiries).appendRow([new Date()].concat([first, last, email, company, service, details].map(text_)));
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    sheet_(TABS.inquiries).appendRow([new Date()].concat([first, last, email, company, service, details].map(text_)));
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
 
   const to = CONFIG.notifyEmail || Session.getEffectiveUser().getEmail();
   MailApp.sendEmail({
