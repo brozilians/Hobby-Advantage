@@ -53,6 +53,7 @@ function doGet() {
   return json_({ ok: true, service: 'The Hobby Advantage Profile' });
 }
 
+/** Note: Google reserves the parameter names "c" and "sid". Requests that use them never reach this script. */
 function doPost(e) {
   const p = (e && e.parameter) || {};
   if (p.website) return json_({ ok: true });   // hidden field that only spam bots fill in
@@ -79,8 +80,8 @@ function answer_(p) {
   if (nonce && cache.get(nonce)) return { ok: true };
 
   let form = null;
-  if (p.c) {
-    form = findForm_('code', cleanCode_(p.c));
+  if (p.code) {
+    form = findForm_('code', cleanCode_(p.code));
     if (!form) return { ok: false, reason: 'unknown', error: 'We could not find that code.' };
     const state = state_(form);
     if (state !== 'open') return { ok: false, reason: state, error: 'This form is not open.' };
@@ -116,7 +117,7 @@ function saveAnswer_(formId, a) {
 
 /** What someone opening a team link may know: the team name and whether the form is open. */
 function lookup_(p) {
-  const form = findForm_('code', cleanCode_(p.c));
+  const form = findForm_('code', cleanCode_(p.code));
   if (!form) return { ok: false, reason: 'unknown', error: 'We could not find that code.' };
   const out = { ok: true, team: form.team, code: form.code, min: form.min, state: state_(form), opens: form.opens, closes: form.closes, personal: !!form.links };
   if (form.links) {

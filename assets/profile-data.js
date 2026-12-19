@@ -1,7 +1,7 @@
 // Shared by the quiz (/profile/) and the team page (/profile/teams/): texts, and the connection to the storage script.
 window.HAP=(()=>{
 // The web app address of google-apps-script/Profile.gs. While it is empty, nothing is stored and team codes are off.
-const ENDPOINT='';
+const ENDPOINT='https://script.google.com/macros/s/AKfycbzfV72BT5vkihWRj6FKQR3Vqbm2eC51LPmI7ZgIMrSPuu-PqTleGW-kncF1yX_vVkbq/exec';
 const SCALE=['Strongly disagree','Disagree','Neutral','Agree','Strongly agree'];
 const PARTS={
   R:{name:'Restore',col:'var(--pf-r)',rgb:[28,154,156],def:'How well time outside work refills your energy and attention.',

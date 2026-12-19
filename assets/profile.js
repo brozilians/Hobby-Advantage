@@ -103,7 +103,7 @@ const status=(t,retry)=>{$('saved').textContent=t;$('resend').hidden=!retry};
 async function send(){
   if(!ENDPOINT)return;
   if(!TEAM&&store.get(PUBLIC_KEY)){status('You have already taken part on this device, so this round was not stored again.');return}
-  sending=sending||Object.assign({type:'answer',a:S.a.join(','),n:nonce()},TEAM?{c:TEAM.code,t:TOKEN}:{});
+  sending=sending||Object.assign({type:'answer',a:S.a.join(','),n:nonce()},TEAM?{code:TEAM.code,t:TOKEN}:{});
   status(TEAM?'Adding your answers to the team result…':'Saving your answers anonymously…');
   const out=await api(sending,4);
   if(out.ok){sending=null;store.set(TEAM?'hap-team-'+TEAM.code:PUBLIC_KEY,'1');
@@ -120,7 +120,7 @@ const intro=(title,text,start)=>{show('intro');$('ititle').textContent=title;$('
 $('istart').addEventListener('click',()=>{begin();toCard()});
 
 async function openTeam(){
-  const out=await api({type:'lookup',c:CODE,t:TOKEN},3);
+  const out=await api({type:'lookup',code:CODE,t:TOKEN},3);
   if(!out.ok){
     if(out.reason==='unknown')return intro('We could not find that code','Check the code with the person who shared it with you. It may have been typed differently.');
     intro('We could not load your team’s form',out.error||'Please reload the page to try again.');return;
