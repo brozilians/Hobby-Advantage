@@ -100,7 +100,7 @@ function doGet(e) {
         : "This address isn't on the list anymore, so there's nothing else to do."
     );
   }
-  return page_('The Hobby Advantage', 'Nothing to see here.');
+  return page_('The Hobby Advantage', 'Nothing to see here. Version 2.');
 }
 
 /* ------------------------------------------------------------------ */
