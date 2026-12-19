@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Hobby Advantage Profile for Teams | Team Code and Report</title>
+<meta name="description" content="Create a code for your company or team, share The Hobby Advantage Profile for as long as you choose, and receive a combined report that never shows individual answers.">
+<meta name="author" content="Welton Barbosa">
+<link rel="canonical" href="https://thehobbyadvantage.com/profile/teams/">
+<meta property="og:title" content="The Hobby Advantage Profile for Teams | Team Code and Report">
+<meta property="og:description" content="Create a code for your company or team, share The Hobby Advantage Profile for as long as you choose, and receive a combined report that never shows individual answers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thehobbyadvantage.com/profile/teams/">
+<meta property="og:image" content="https://thehobbyadvantage.com/img/book.jpg">
+<meta property="og:site_name" content="Welton Barbosa · The Hobby Advantage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=4">
+<link rel="icon" type="image/png" sizes="180x180" href="/img/icon.png?v=4">
+<link rel="apple-touch-icon" href="/img/icon.png?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/profile.css?v=2">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script defer src="/assets/profile-data.js?v=2"></script>
+<script defer src="/assets/profile-teams.js?v=2"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://thehobbyadvantage.com/profile/teams/#page",
+   "url": "https://thehobbyadvantage.com/profile/teams/",
+   "name": "The Hobby Advantage Profile for teams",
+   "description": "Create a code for your company or team, share The Hobby Advantage Profile for as long as you choose, and receive a combined report that never shows individual answers.",
+   "author": {
+    "@id": "https://thehobbyadvantage.com/#welton"
+   },
+   "isPartOf": {
+    "@id": "https://thehobbyadvantage.com/#website"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://thehobbyadvantage.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "The Hobby Advantage Profile",
+     "item": "https://thehobbyadvantage.com/profile/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Teams",
+     "item": "https://thehobbyadvantage.com/profile/teams/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Welton Barbosa, home"><img src="/img/logo.png" alt="Welton Barbosa" width="900" height="130"></a>
+    <nav class="nav" aria-label="Main"><a href="/#book">The Book</a><a href="/consulting/">Consulting</a><a href="/speaking/">Speaking</a><a href="/about/">About</a><a href="/articles/">Articles</a><a href="/profile/" aria-current="page">The Profile</a><a class="btn btn-ink" href="/#contact">Book a consultation</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero pf-hero pf-team">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/profile/">The Profile</a> / Teams</nav>
+      <h1>The Profile for teams</h1>
+      <p class="lede">Create a code, share it with your team, and get one combined report when the form closes. You never see anyone’s individual answers.</p>
+    </div>
+  </section>
+
+  <section class="pf-body pf-team" aria-label="Team form">
+    <div class="wrap pf-main">
+      <div class="pf-card pf-intro" id="offline">
+        <h2 id="offtitle">Team codes are coming soon</h2>
+        <p id="offtext">You can already take the profile for yourself.</p>
+        <a class="btn btn-line" href="/profile/">Open the profile</a>
+      </div>
+
+      <div class="pf-card" id="create" hidden>
+        <form class="pf-form" id="form" novalidate>
+          <div class="field"><label for="team">Company or team name</label><input id="team" maxlength="60" autocomplete="organization" required><small>Your team sees this name when they open the form.</small></div>
+          <div class="field"><label for="email">Your email</label><input id="email" type="email" maxlength="120" autocomplete="email" required><small>We send you the private link to your form now, and a message when it has closed.</small></div>
+          <div class="field"><label for="min">Minimum number of answers for a report</label><input id="min" type="number" inputmode="numeric" min="5" max="1000" value="5" required><small>5 is the lowest. A higher number protects people better. With fewer answers than this, there is no report.</small></div>
+          <fieldset>
+            <legend>When does it open?</legend>
+            <label class="pf-radio"><input type="radio" name="open" value="now" checked><span>Right away</span></label>
+            <label class="pf-radio"><input type="radio" name="open" value="manual"><span>When I press Start<small>Useful in a workshop: share the code first, then start the clock.</small></span></label>
+            <label class="pf-radio"><input type="radio" name="open" value="at"><span>On a date and time</span></label>
+            <div class="pf-sub" id="opensat" hidden><input id="opens" type="datetime-local" aria-label="Opening date and time"></div>
+          </fieldset>
+          <fieldset>
+            <legend>When does it close?</legend>
+            <label class="pf-radio"><input type="radio" name="close" value="after" checked><span>After a set time</span></label>
+            <div class="pf-sub" id="closesafter"><input id="amount" type="number" inputmode="numeric" min="1" value="10" aria-label="How long"><select id="unit" aria-label="Unit"><option value="1">minutes</option><option value="60">hours</option><option value="1440">days</option></select></div>
+            <label class="pf-radio"><input type="radio" name="close" value="at"><span>On a date and time</span></label>
+            <div class="pf-sub" id="closesat" hidden><input id="closes" type="datetime-local" aria-label="Closing date and time"></div>
+            <small>You can also close it yourself at any moment. Times are in your own time zone.</small>
+          </fieldset>
+          <fieldset>
+            <legend>How do people answer?</legend>
+            <label class="pf-radio"><input type="radio" name="share" value="shared" checked><span>One code for everyone<small>Quick, good for workshops. Each device can answer once, but someone with a second device could answer again.</small></span></label>
+            <label class="pf-radio"><input type="radio" name="share" value="personal"><span>One personal link per person<small>Each link works once. You send the links yourself, and this page never shows who has answered.</small></span></label>
+            <div class="pf-sub" id="linksbox" hidden><label for="links">Number of people</label><input id="links" type="number" inputmode="numeric" min="5" max="300" value="20"></div>
+          </fieldset>
+          <div class="field"><label for="code">Your own code (optional)</label><input id="code" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="For example ACME2027"><small>4 to 16 letters and numbers. Leave it empty and we create one that is hard to guess.</small></div>
+          <div class="hp" aria-hidden="true"><label for="t-website">Website</label><input id="t-website" name="website" tabindex="-1" autocomplete="off"></div>
+          <p class="pf-error" id="formerror" role="alert" hidden></p>
+          <div><button class="btn btn-gold" id="make" type="submit">Create my team form</button></div>
+        </form>
+      </div>
+
+      <div id="manage" hidden>
+        <div class="pf-card pf-stack-v">
+          <div class="pf-note" id="created" role="status" hidden></div>
+          <div class="pf-mhead"><h2 id="mteam"></h2><span class="pf-state" id="mstate"></span></div>
+          <p id="mtime" class="pf-timer" style="white-space:normal"></p>
+          <div><div class="pf-count"><b id="mcount">0</b><span id="mword">answers so far</span></div><p class="pf-hintline" id="mmin"></p></div>
+          <p class="pf-error" id="merror" role="alert" hidden></p>
+          <button class="btn btn-gold" id="start" type="button" hidden style="justify-self:start">Start now</button>
+
+          <div class="pf-sep" id="sharebox" style="justify-items:stretch">
+            <div class="pf-share" id="shared">
+              <div><h3>Share with your team</h3><p class="pf-hintline">Show this code, or send the link.</p><span class="pf-code" id="mcode"></span><input id="mlink" readonly aria-label="Link for your team"><button class="btn btn-line" id="copylink" type="button">Copy link</button></div>
+              <div id="qr" role="img" aria-label="QR code that opens the form"></div>
+            </div>
+            <div id="personal" style="display:grid;gap:12px;justify-items:start" hidden><h3>Personal links</h3><p class="pf-hintline">Send one line to each person. Each link works once.</p><textarea class="pf-wide" id="tokens" rows="7" readonly aria-label="Personal links"></textarea><button class="btn btn-line" id="copytokens" type="button">Copy all links</button></div>
+          </div>
+
+          <div class="pf-sep" id="closebox">
+            <h3>Finish early</h3>
+            <button class="btn btn-line" id="closenow" type="button">Close it now</button>
+            <div class="pf-note" id="confirm" hidden><p id="confirmtext"></p><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px"><button class="btn btn-ink" id="closeyes" type="button">Yes, close it</button><button class="btn btn-line" id="closeno" type="button">Keep it open</button></div></div>
+          </div>
+
+          <div class="pf-note" id="few" hidden><p id="fewtext"></p></div>
+          <p class="pf-hintline">This page is private to you: anyone with its address can close the form and read the report. <button class="pf-link" id="copykey" type="button">Copy my private link</button></p>
+        </div>
+
+        <div class="pf-card pf-rep" id="report" style="margin-top:24px" hidden>
+          <div><span class="label">Team report</span><h2 class="pf-name" id="rtitle" style="overflow-wrap:anywhere"></h2><p class="pf-hintline" id="rmeta"></p><p class="pf-lead" id="rlead" style="margin-top:12px"></p>
+            <div class="pf-actions" style="margin-top:20px"><button class="btn btn-gold" id="rpdf" type="button">Download the report (PDF)</button><span id="rsaved" role="status" class="pf-hintline"></span></div></div>
+          <section><h3>The four parts</h3><div class="pf-bars" id="rparts" style="margin:0"></div><p class="pf-hintline">Scores run from 0 to 100. The dark line shows how far answers typically spread around the average.</p></section>
+          <div class="pf-help" style="margin:0"><h3>Where to start</h3><p id="rstart"></p></div>
+          <section><h3>Profiles in the team</h3><div class="pf-bars" id="rprofiles" style="margin:0"></div><p class="pf-hintline" id="rother" hidden>A profile that only one person has is listed under Other profiles.</p></section>
+          <div class="pf-three"><div><h3>Highest statements</h3><ul id="rtop"></ul></div><div><h3>Lowest statements</h3><ul id="rbottom"></ul></div><div id="rmixedbox"><h3>Where answers differ most</h3><ul id="rmixed"></ul></div></div>
+          <section><h3>All 20 statements</h3><p class="pf-hintline">Average from 1 (strongly disagree) to 5 (strongly agree). Variation shows how much people differ: 0 means everyone gave the same answer.</p><p class="pf-hintline" id="rdetail"></p><div id="rtable"></div></section>
+        </div>
+        <p style="margin-top:24px"><button class="pf-link" id="again" type="button">Create another team form</button></p>
+      </div>
+    </div>
+    <div class="wrap pf-about">
+      <p><strong>How people are protected.</strong> The form does not ask for names or emails. Results appear only after it has closed, and only with enough answers. A closed form cannot be opened again.</p>
+      <p>Please use the report to talk about the team, never to assess individuals. It is a reflective development tool, not a validated psychological test.</p>
+      <p>We keep your email address to send you the private link and the message when your form has closed. Welton Barbosa runs this service and can see the stored answers, but not who gave them.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Back to home"><img src="/img/logo.png" alt="Welton Barbosa" width="900" height="130"></a>
+    <nav aria-label="Footer"><a href="/#book">The Book</a><a href="/consulting/">Consulting</a><a href="/speaking/">Speaking</a><a href="/about/">About</a><a href="/articles/">Articles</a><a href="/profile/">The Profile</a><a href="/#contact">Contact</a></nav>
+    <div class="social social-sm"><a href="https://www.linkedin.com/in/weltonluizbarbosa/" target="_blank" rel="noopener me" aria-label="Welton Barbosa on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/thehobbyadvantage/" target="_blank" rel="noopener me" aria-label="The Hobby Advantage on Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></div>
+    <span>© 2026 Welton Barbosa · Leadership consultant, keynote speaker and author · Dublin · Oslo · Europe</span>
+  </div>
+</footer>
+</body>
+</html>

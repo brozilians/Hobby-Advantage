@@ -124,7 +124,7 @@ function subscribe_(p) {
     if (old) unsubs.deleteRow(old);
 
     const id = Utilities.getUuid();
-    subs.appendRow([email, new Date(), 'Yes', String(p.source || 'Website'), id, '']);
+    subs.appendRow([text_(email), new Date(), 'Yes', text_(p.source || 'Website'), id, '']);
     SpreadsheetApp.flush();
     sendWelcome_(email, id);
     return { ok: true };
@@ -141,7 +141,7 @@ function unsubscribe_(id) {
     const row = findRow_(subs, 5, id);
     if (!row) return false;
     const [email, subscribedAt] = subs.getRange(row, 1, 1, 2).getValues()[0];
-    sheet_(TABS.unsubscribed).appendRow([email, subscribedAt, new Date(), id]);
+    sheet_(TABS.unsubscribed).appendRow([text_(email), subscribedAt, new Date(), id]);
     subs.deleteRow(row);
     return true;
   } finally {
@@ -157,7 +157,7 @@ function inquiry_(p) {
   if (!EMAIL_RE.test(email)) return { ok: false, error: 'Enter a valid work email.' };
   if (!details) return { ok: false, error: 'Tell Welton a little about your project.' };
 
-  sheet_(TABS.inquiries).appendRow([new Date(), first, last, email, company, service, details]);
+  sheet_(TABS.inquiries).appendRow([new Date()].concat([first, last, email, company, service, details].map(text_)));
 
   const to = CONFIG.notifyEmail || Session.getEffectiveUser().getEmail();
   MailApp.sendEmail({
@@ -284,6 +284,11 @@ function findRow_(sh, col, value) {
   const vals = sh.getRange(2, col, last - 1, 1).getValues();
   for (let i = 0; i < vals.length; i++) if (String(vals[i][0]).toLowerCase() === want) return i + 2;
   return 0;
+}
+
+/** Stores what a visitor typed as plain text, so Sheets never runs it as a formula. */
+function text_(s) {
+  return "'" + String(s);
 }
 
 function json_(obj) {

@@ -22,9 +22,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&family=Figtree:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=2">
-<link rel="stylesheet" href="/assets/profile.css?v=1">
+<link rel="stylesheet" href="/assets/profile.css?v=2">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script defer src="/assets/profile.js?v=1"></script>
+<script defer src="/assets/profile-data.js?v=2"></script>
+<script defer src="/assets/profile.js?v=2"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -83,8 +84,24 @@
   <section class="pf-body" aria-label="The Hobby Advantage Profile">
     <div class="wrap pf-main">
       <div id="pf-card">
+        <div class="pf-card" id="intro" hidden>
+          <div class="pf-intro" aria-live="polite">
+            <span class="label" id="iteam">Team form</span>
+            <h2 id="ititle"></h2>
+            <p id="itext"></p>
+            <div class="pf-note" id="inote" hidden>
+              <ul>
+                <li>You do not give your name or email. Only the date and your answers are stored.</li>
+                <li>Your own profile is shown only to you.</li>
+                <li>The person who created this form sees combined results only, after it closes, and only if at least <span id="imin">5</span> people answer.</li>
+              </ul>
+            </div>
+            <button class="btn btn-gold" id="istart" type="button" hidden>Start</button>
+            <a class="btn btn-line" id="isolo" href="/profile/" hidden>Take the profile for yourself</a>
+          </div>
+        </div>
         <div class="pf-card" id="quiz" aria-live="polite">
-          <div class="pf-prog"><span id="count">1 of 20</span><div class="pf-track"><div class="pf-fill" id="bar"></div></div></div>
+          <div class="pf-prog"><span id="count">1 of 20</span><div class="pf-track"><div class="pf-fill" id="bar"></div></div><span class="pf-timer" id="timer" hidden></span></div>
           <h2 class="pf-q" id="qtext" tabindex="-1">Loading…</h2>
           <div class="pf-opts" id="opts" role="group" aria-label="Your answer"></div>
           <div class="pf-nav">
@@ -106,12 +123,21 @@
             <button class="btn btn-line" id="redo" type="button">Start again</button>
             <span id="copied" role="status"></span>
           </div>
+          <div class="pf-saved"><span id="saved" role="status"></span><button class="pf-link" id="resend" type="button" hidden>Try again</button></div>
         </div>
+      </div>
+      <div class="pf-codebox" id="codebox" hidden>
+        <label for="codein">Do you have a team code?</label>
+        <form id="codeform"><input id="codein" autocomplete="off" autocapitalize="characters" maxlength="20"><button class="btn btn-line" type="submit">Open</button></form>
+        <a class="pf-link" href="/profile/teams/">Create one for your company</a>
       </div>
     </div>
     <div class="wrap pf-about">
       <p>Answer the Climate statements about your current workplace or team. If you are between jobs, think of your most recent one.</p>
-      <p>This is a reflective development tool, not a validated psychological test. It does not diagnose anything and should not be used for hiring or promotion decisions. Your answers stay in this page and are not stored or sent anywhere.</p>
+      <p>This is a reflective development tool, not a validated psychological test. It does not diagnose anything and should not be used for hiring or promotion decisions.</p>
+      <p id="note-off">Your answers stay in this page and are not stored or sent anywhere.</p>
+      <p id="note-on" hidden>When you finish, your answers, scores and the date are stored anonymously, to learn about overall patterns. We do not ask for your name or email, and we do not store your IP address.</p>
+      <p id="note-team" hidden>When you finish, your answers, scores and the date are stored under this team’s form, without your name, email or IP address. Welton Barbosa runs this service and can see the stored answers, but not who gave them.</p>
       <p>The Hobby Advantage Framework: Restore, Develop, Transfer, Climate.</p>
     </div>
   </section>
