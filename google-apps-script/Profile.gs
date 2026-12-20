@@ -1,5 +1,5 @@
 /**
- * The Hobby Advantage Profile: anonymous answers, team codes and team reports.
+ * The Hobby Advantage Assessment: anonymous answers, team codes and team reports.
  *
  * Lives in its OWN Google Sheet, separate from the newsletter sheet, so answers are never
  * stored next to anyone's email address. Setup steps: PROFILE-SETUP.md.
@@ -22,13 +22,18 @@ const CONFIG = {
   maxNewFormsPerDay: 40,
 };
 
-const ORDER = ['R', 'D', 'T', 'C'];   // statement 1 is Restore, 2 Develop, 3 Transfer, 4 Climate, 5 Restore...
-const QUESTIONS = 20;
+// The assessment (version 2): 35 statements, seven dimensions. Must match assets/profile-data.js.
+const DIMS = ['rec', 'mas', 'cre', 'con', 'soc', 'tra', 'cli'];
+const PERSONAL = DIMS.slice(0, 6);     // the Index averages these six; Climate is about the workplace
+const ITEM_DIM = ['rec', 'mas', 'cre', 'con', 'soc', 'tra', 'rec', 'mas', 'cre', 'con', 'soc', 'tra', 'rec', 'mas', 'cre', 'con', 'soc', 'tra', 'rec', 'mas', 'cre', 'con', 'soc', 'tra', 'rec', 'mas', 'cre', 'con', 'soc', 'tra', 'cli', 'cli', 'cli', 'cli', 'cli'];
+const REVERSED = [12, 19, 20, 21, 22, 23, 33];   // statements where agreeing is scored low (0 = first statement)
+const QUESTIONS = ITEM_DIM.length;
 const MINUTE = 60000;
 const YEAR = 366 * 24 * 60 * MINUTE;
 
 const TABS = {
-  answers: { name: 'Answers', headers: ['Date', 'Form ID', 'Restore', 'Develop', 'Transfer', 'Climate', 'Profile']
+  // Answers to the first, 20-statement version stay in the tab called "Answers".
+  answers: { name: 'Answers v2', headers: ['Date', 'Form ID', 'Recovery', 'Mastery', 'Creativity', 'Confidence', 'Connection', 'Transfer', 'Climate', 'Index', 'Profile']
     .concat(Array.from({ length: QUESTIONS }, (_, i) => 'Q' + (i + 1))) },
   forms: { name: 'Team forms', headers: ['Form ID', 'Code', 'Team', 'Creator email', 'Minimum answers', 'Created', 'Opens', 'Closes',
     'Minutes open', 'Time zone', 'Personal links', 'Private key', 'Final email sent'] },
@@ -50,7 +55,7 @@ function setup() {
 /* ---------------------------------------------------------------- web app */
 
 function doGet() {
-  return json_({ ok: true, service: 'The Hobby Advantage Profile', version: 3 });
+  return json_({ ok: true, service: 'The Hobby Advantage Assessment', version: 4 });
 }
 
 /** Note: Google reserves the parameter names "c" and "sid". Requests that use them never reach this script. */
@@ -110,7 +115,7 @@ function answer_(p) {
 function saveAnswer_(formId, a) {
   const s = scores_(a);
   const day = Utilities.formatDate(new Date(), CONFIG.timeZone, 'yyyy-MM-dd');
-  sheet_(TABS.answers).appendRow([text_(day), text_(formId)].concat(ORDER.map((k) => s[k]), [profile_(s)], a));
+  sheet_(TABS.answers).appendRow([text_(day), text_(formId)].concat(DIMS.map((k) => s[k]), [index_(s), profile_(s)], a));
 }
 
 /** What someone opening a team link may know: the team name and whether the form is open. */
@@ -191,7 +196,7 @@ function create_(p) {
   let emailed = true;
   try {
     mail_(form, 'Your team form is ready: ' + team,
-      'Your Hobby Advantage Profile form for <strong>' + escape_(team) + '</strong> is ready. The code for your team is <strong>' + form.code + '</strong>.',
+      'Your Hobby Advantage Assessment form for <strong>' + escape_(team) + '</strong> is ready. The code for your team is <strong>' + form.code + '</strong>.',
       'Use the private link below to see how many people have answered, get the links to share, or close the form. Your report will appear there when the form closes. Please keep this link to yourself.',
       'Open my team form');
   } catch (err) {
@@ -265,25 +270,28 @@ function report_(form) {
   };
   const round = (x, d) => Math.round(x * d) / d;
 
-  const parts = {};
-  ORDER.forEach((k, i) => {
+  // Columns: 0 date, 1 form, 2-8 the seven dimensions, 9 Index, 10 profile, 11+ statements.
+  const dims = {};
+  DIMS.forEach((k, i) => {
     const s = stats(rows.map((r) => Number(r[2 + i])));
-    parts[k] = { avg: Math.round(s.avg), sd: Math.round(s.sd) };
+    dims[k] = { avg: Math.round(s.avg), sd: Math.round(s.sd) };
   });
+  const ix = stats(rows.map((r) => Number(r[9])));
+  const index = { avg: Math.round(ix.avg), sd: Math.round(ix.sd) };
 
   // A profile that only one person has is not named.
   const tally = {};
-  rows.forEach((r) => { tally[r[6]] = (tally[r[6]] || 0) + 1; });
+  rows.forEach((r) => { tally[r[10]] = (tally[r[10]] || 0) + 1; });
   const profiles = [];
   let other = 0;
-  ['I'].concat(ORDER).forEach((k) => {
+  ['int'].concat(DIMS).forEach((k) => {
     if (tally[k] >= 2) profiles.push({ k: k, n: tally[k] });
     else other += tally[k] || 0;
   });
   if (other) profiles.push({ k: 'other', n: other });
 
   const statements = Array.from({ length: QUESTIONS }, (_, i) => {
-    const v = rows.map((r) => Number(r[7 + i]));
+    const v = rows.map((r) => Number(r[11 + i]));
     const s = stats(v);
     const out = { avg: round(s.avg, 10), sd: round(s.sd, 100) };
     if (n >= CONFIG.detailFrom) {
@@ -294,7 +302,7 @@ function report_(form) {
     }
     return out;
   });
-  return { n: n, parts: parts, profiles: profiles, statements: statements };
+  return { n: n, dims: dims, index: index, profiles: profiles, statements: statements };
 }
 
 /** Runs every 5 minutes: emails each creator once when their form has closed. */
@@ -308,8 +316,8 @@ function sendFinishedReports() {
       try {
         mail_(form, (enough ? 'Your team report is ready: ' : 'Your team form has closed: ') + form.team,
           enough
-            ? 'The Hobby Advantage Profile form for <strong>' + escape_(form.team) + '</strong> has closed with <strong>' + n + ' answers</strong>, and your report is ready.'
-            : 'The Hobby Advantage Profile form for <strong>' + escape_(form.team) + '</strong> has closed with ' + n + (n === 1 ? ' answer' : ' answers') +
+            ? 'The Hobby Advantage Assessment form for <strong>' + escape_(form.team) + '</strong> has closed with <strong>' + n + ' answers</strong>, and your report is ready.'
+            : 'The Hobby Advantage Assessment form for <strong>' + escape_(form.team) + '</strong> has closed with ' + n + (n === 1 ? ' answer' : ' answers') +
               '. That is below your minimum of ' + form.min + ', so there is no report. This protects the people who answered.',
           enough ? 'Open it with your private link to read it or download it as a PDF. It shows totals only, never one person\u2019s answers.' : '',
           enough ? 'Open my team report' : 'Open my team form');
@@ -341,16 +349,22 @@ function mail_(form, subject, line1, line2, button) {
 
 function scores_(a) {
   const out = {};
-  ORDER.forEach((k, j) => {
-    const v = a.filter((_, i) => i % 4 === j);
+  DIMS.forEach((k) => {
+    const v = a.map((x, i) => (ITEM_DIM[i] === k ? (REVERSED.indexOf(i) >= 0 ? 6 - x : x) : null)).filter((x) => x !== null);
     out[k] = Math.round((v.reduce((s, x) => s + x, 0) / v.length - 1) / 4 * 100);
   });
   return out;
 }
 
+function index_(s) {
+  return Math.round(PERSONAL.reduce((t, k) => t + s[k], 0) / PERSONAL.length);
+}
+
 function profile_(s) {
-  if (ORDER.every((k) => s[k] >= 65)) return 'I';
-  return ORDER.reduce((w, k) => (s[k] < s[w] ? k : w), ORDER[0]);
+  if (PERSONAL.every((k) => s[k] >= 65)) return s.cli < 45 ? 'cli' : 'int';
+  const low = PERSONAL.slice().sort((a, b) => s[b] - s[a]).pop();
+  if (s.cli < 45 && s.cli < s[low]) return 'cli';
+  return low;
 }
 
 /* ---------------------------------------------------------------- helpers */

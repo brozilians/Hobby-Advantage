@@ -1,19 +1,21 @@
 // Team forms (/profile/teams/): create a code, follow the form, close it, read and download the report.
 {
-const {ENDPOINT,PARTS,ITEMS,PROFILES,ORDER,api,when,left}=window.HAP;
+const {ENDPOINT,PART,DIM,ORDER,PERS,ITEMS,PROFILES,profileOf,api,when,left}=window.HAP;
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const views=['create','manage','offline'];
 const show=id=>views.forEach(v=>$(v).hidden=v!==id);
-const VERY={high:'Strong',mid:'Developing',low:'Low'};
-const band=n=>n>=70?'high':n>=45?'mid':'low';
 const partSpread=sd=>sd<12?'Similar answers':sd<=22?'Some variation':'Wide variation';
+// "Where to start" for the whole team, by the team's focus (the same rule as a personal profile).
 const START={
-  R:'Restore is the lowest part for this team. Talk about recovery before adding anything new: what would make it easier for people to switch off properly after work?',
-  D:'Develop is the lowest part for this team. Ask what people would like to get better at outside work, and how the team could make room for it.',
-  T:'Transfer is the lowest part for this team. Give people a regular moment to share something they learned outside work and where it could help the team.',
-  C:'Climate is the lowest part for this team. This is about the environment, not about individuals. Discuss how the team defines success, and whether it is safe to try something unproven.',
-  I:'All four parts are strong. Talk about what makes that possible, so the team can protect it.'};
+  rec:'Recovery is the lowest dimension for this team. Talk about recovery before adding anything new: what would help people switch off properly after work, and what gets in the way?',
+  mas:'Mastery is the lowest dimension for this team. People rest outside work but rarely stretch themselves. Ask what each person would like to get better at, and how the team could make room for it.',
+  cre:'Creativity is the lowest dimension for this team. Life outside work rarely gives people a new angle. Encourage small experiments, inside and outside work, and share what comes out of them.',
+  con:'Confidence and identity is the lowest dimension for this team. Many people do not yet count what they do outside work as part of who they are. Make room for people to talk about it.',
+  soc:'Connection is the lowest dimension for this team. Outside work, people have few chances to belong to a group or lead one. Talk about the groups people are part of, and what they learn there.',
+  tra:'Transfer is the lowest dimension for this team. People build real capability outside work, but it rarely reaches the job. Give people a regular moment to share one approach they borrowed and how it went.',
+  cli:'Workplace climate is the lowest score for this team. This is about the environment, not about individuals. Discuss how the team defines success, whether it is safe to try something unproven, and whether time off is respected.',
+  int:'All six personal dimensions are strong, and the climate lets that capability in. Talk about what makes this possible, so the team can protect it and share it.'};
 let KEY='',F=null,clock=null,poll=null;
 
 /* ---------- create ---------- */
@@ -106,36 +108,44 @@ $('closeno').addEventListener('click',()=>{$('confirm').hidden=true;$('closenow'
 $('closeyes').addEventListener('click',e=>act('close',e.currentTarget));
 
 /* ---------- report ---------- */
+const REV=ITEMS.map(it=>!!it[2]);
+// Statements are sorted by what they mean for the team: for a reversed statement, agreeing is the low end.
+const scored=(R,i)=>REV[i]?6-R.statements[i].avg:R.statements[i].avg;
 function facts(){
-  const R=F.report,p=R.parts,low=ORDER.reduce((w,k)=>p[k].avg<p[w].avg?k:w,ORDER[0]),high=ORDER.reduce((w,k)=>p[k].avg>p[w].avg?k:w,ORDER[0]);
-  const strong=ORDER.every(k=>p[k].avg>=65),flat=p[low].avg===p[high].avg;
+  const R=F.report,d=R.dims,avgs={};ORDER.forEach(k=>avgs[k]=d[k].avg);
+  const focus=profileOf(avgs),ranked=PERS.slice().sort((a,b)=>d[b].avg-d[a].avg),high=ranked[0],low=ranked[ranked.length-1];
   const idx=ITEMS.map((_,i)=>i),by=f=>[...idx].sort(f);
-  return {R,p,low,high,strong,start:strong?START.I:flat?'All four parts score the same for this team. Look at the statements below and pick the one your team most wants to talk about.':START[low],
-    lead:flat?'All four parts score '+p[low].avg+' out of 100.':PARTS[high].name+' is the strongest part, with '+p[high].avg+' out of 100. '+PARTS[low].name+' is the lowest, with '+p[low].avg+'.',
-    top:by((a,b)=>R.statements[b].avg-R.statements[a].avg).slice(0,3),bottom:by((a,b)=>R.statements[a].avg-R.statements[b].avg).slice(0,3),
+  const lead='Team Hobby Advantage Index: '+R.index.avg+' out of 100. '+(d[high].avg===d[low].avg?'All six personal dimensions score '+d[low].avg+'.':DIM[high].name+' is the strongest dimension, with '+d[high].avg+'. '+DIM[low].name+' is the lowest, with '+d[low].avg+'.')+' Workplace climate scores '+d.cli.avg+'.';
+  return {R,d,focus,lead,start:START[focus],
+    top:by((a,b)=>scored(R,b)-scored(R,a)).slice(0,3),bottom:by((a,b)=>scored(R,a)-scored(R,b)).slice(0,3),
     mixed:by((a,b)=>R.statements[b].sd-R.statements[a].sd).slice(0,3).filter(i=>R.statements[i].sd>0)};
 }
 const pname=k=>k==='other'?'Other profiles':PROFILES[k].name;
+const revNote=i=>REV[i]?' (agreeing is a warning sign)':'';
+const avgText=(s,i)=>'Average '+s.avg.toFixed(1)+' of 5'+revNote(i);
 function drawReport(){
   const x=facts(),R=x.R;
-  $('rtitle').textContent=F.team;$('rmeta').textContent=R.n+' answers · closed '+when(F.closes);$('rlead').textContent=x.lead;$('rstart').textContent=x.start;
-  $('rparts').replaceChildren(...ORDER.map(k=>{
-    const d=x.p[k],row=el('div','pf-row'),name=el('span',null,PARTS[k].name);name.append(el('i','pf-weak',partSpread(d.sd)));
-    const t=el('div','pf-track pf-range'),f=el('div','pf-fill');f.style.cssText='background:'+PARTS[k].col+';width:'+d.avg+'%';
-    const a=Math.max(0,d.avg-d.sd),b=Math.min(100,d.avg+d.sd),w=el('div','pf-sd');w.style.cssText='left:'+a+'%;width:'+(b-a)+'%';
-    t.append(f,w);row.append(name,t,el('span','pf-num',d.avg));return row}));
+  $('rtitle').textContent=F.team;$('rmeta').textContent=R.n+' answers · closed '+when(F.closes);$('rlead').textContent=x.lead;$('rstart').textContent=x.start;$('ridx').textContent=R.index.avg;
+  const groups=[['R',['rec']],['D',['mas','cre','con','soc']],['T',['tra']],['C',['cli']]];
+  $('rparts').replaceChildren(...groups.map(([g,ks])=>{
+    const box=el('div','pf-grp'),h=el('h4',null,PART[g].name);h.style.color=PART[g].col;box.append(h);
+    ks.forEach(k=>{const v=x.d[k],row=el('div','pf-row pf-row-dim'),name=el('span',null,DIM[k].name);name.append(el('i','pf-weak',partSpread(v.sd)));
+      const t=el('div','pf-track pf-range'),f=el('div','pf-fill');f.style.cssText='background:'+PART[g].col+';width:'+v.avg+'%';
+      const a=Math.max(0,v.avg-v.sd),b=Math.min(100,v.avg+v.sd),w=el('div','pf-sd');w.style.cssText='left:'+a+'%;width:'+(b-a)+'%';
+      t.append(f,w);row.append(name,t,el('span','pf-num',v.avg));box.append(row)});
+    return box}));
   $('rprofiles').replaceChildren(...R.profiles.map(q=>{
     const row=el('div','pf-row pf-row-wide'),t=el('div','pf-track'),f=el('div','pf-fill');f.style.width=q.n/R.n*100+'%';t.append(f);
     row.append(el('span',null,pname(q.k)),t,el('span','pf-num',q.n));return row}));
   $('rother').hidden=!R.profiles.some(q=>q.k==='other');
-  const list=(id,ids,f)=>$(id).replaceChildren(...ids.map(i=>{const li=el('li',null,ITEMS[i][1]);li.append(el('small',null,f(R.statements[i])));return li}));
-  list('rtop',x.top,s=>'Average '+s.avg.toFixed(1)+' of 5');list('rbottom',x.bottom,s=>'Average '+s.avg.toFixed(1)+' of 5');
-  list('rmixed',x.mixed,s=>'Average '+s.avg.toFixed(1)+', variation '+s.sd.toFixed(1));$('rmixedbox').hidden=!x.mixed.length;
+  const list=(id,ids,f)=>$(id).replaceChildren(...ids.map(i=>{const li=el('li',null,ITEMS[i][1]);li.append(el('small',null,f(R.statements[i],i)));return li}));
+  list('rtop',x.top,avgText);list('rbottom',x.bottom,avgText);
+  list('rmixed',x.mixed,(s,i)=>'Average '+s.avg.toFixed(1)+', variation '+s.sd.toFixed(1));$('rmixedbox').hidden=!x.mixed.length;
   const detail=R.statements[0].agr!=null;$('rdetail').hidden=detail;$('rdetail').textContent='With fewer than '+F.detailFrom+' answers, the report leaves out how many people agreed or disagreed, which makes it harder to guess who answered what.';
   $('rtable').replaceChildren(...ORDER.map(k=>{
-    const box=el('div','pf-block');box.append(el('h4',null,PARTS[k].name));
+    const box=el('div','pf-block'),h=el('h4',null,DIM[k].name);h.style.color=PART[DIM[k].p].col;box.append(h);
     ITEMS.forEach((it,i)=>{if(it[0]!==k)return;const s=R.statements[i],row=el('div','pf-st');row.append(el('p',null,it[1]),el('span','pf-stnum',s.avg.toFixed(1)));
-      const m=el('small',null,'Variation '+s.sd.toFixed(1)+(detail?' · '+s.agr+'% agree, '+s.neu+'% neutral, '+s.dis+'% disagree':''));row.append(m);
+      row.append(el('small',null,'Variation '+s.sd.toFixed(1)+(detail?' · '+s.agr+'% agree, '+s.neu+'% neutral, '+s.dis+'% disagree':'')+(REV[i]?' · Reverse-scored: agreeing lowers the score':'')));
       if(detail){const bar=el('div','pf-stack');[['agr',s.agr],['neu',s.neu],['dis',s.dis]].forEach(([c,v])=>{const y=el('i','pf-'+c);y.style.width=v+'%';bar.append(y)});row.append(bar)}
       box.append(row)});return box}));
 }
@@ -147,36 +157,37 @@ function buildPdf(){
   // The PDF's built-in font covers Western European letters; anything else is simplified so the name stays readable.
   const safe=t=>String(t).replace(/[\u2018\u2019]/g,"'").replace(/[ŁłĐđıŒœ]/g,c=>({'Ł':'L','ł':'l','Đ':'D','đ':'d','ı':'i','Œ':'OE','œ':'oe'}[c])).replace(/[^\u0000-\u00ff]/g,c=>{const d=c.normalize('NFD').replace(/[\u0300-\u036f]/g,'');return /^[\u0000-\u00ff]+$/.test(d)?d:'?'});
   const room=h=>{if(y+h>278){doc.addPage();y=22}};
-  const para=(t,s,c,lh,w=W,at=L)=>{doc.setFontSize(s);const ls=doc.splitTextToSize(safe(t),w);ls.forEach(l=>{room(lh);doc.setFontSize(s);doc.setTextColor(...c);doc.text(l,at,y);y+=lh})};
+  const para=(t,s,c,lh,w=W,at=L)=>{doc.setFont('helvetica','normal');doc.setFontSize(s);const ls=doc.splitTextToSize(safe(t),w);ls.forEach(l=>{room(lh);doc.setFontSize(s);doc.setTextColor(...c);doc.text(l,at,y);y+=lh})};
   const head=t=>{room(26);y+=5;font(true,13,ink);doc.text(t,L,y);y+=7};
-  const bar=(v,c,h=4.6,at=L+44,w=W-60)=>{doc.setFillColor(232,236,242);doc.roundedRect(at,y-3.6,w,h,1.6,1.6,'F');if(v>0){doc.setFillColor(...c);doc.roundedRect(at,y-3.6,Math.max(3.2,w*v/100),h,1.6,1.6,'F')}};
+  const bar=(v,c,h=4.6,at=L+50,w=W-64)=>{doc.setFillColor(232,236,242);doc.roundedRect(at,y-3.6,w,h,1.6,1.6,'F');if(v>0){doc.setFillColor(...c);doc.roundedRect(at,y-3.6,Math.max(3.2,w*v/100),h,1.6,1.6,'F')}};
   doc.setFillColor(13,24,50);doc.rect(0,0,210,40,'F');
-  font(false,10,[174,184,203]);doc.text('The Hobby Advantage Profile: team report',L,13);
+  font(false,10,[174,184,203]);doc.text('The Hobby Advantage Assessment: team report',L,13);
   font(true,9,[217,174,85]);doc.text('thehobbyadvantage.com/profile',L+W,13,{align:'right'});
-  let size=20;font(true,size,[255,255,255]);while(doc.getTextWidth(safe(F.team))>W&&size>10)doc.setFontSize(--size);doc.text(safe(F.team),L,24);
+  let size=20;font(true,size,[255,255,255]);while(doc.getTextWidth(safe(F.team))>W-40&&size>10)doc.setFontSize(--size);doc.text(safe(F.team),L,24);
+  font(true,26,[255,255,255]);doc.text(String(R.index.avg),L+W,25,{align:'right'});font(false,8,[174,184,203]);doc.text('Team Index',L+W,31,{align:'right'});
   font(false,10,[174,184,203]);doc.text(R.n+' answers  |  closed '+new Date(F.closes).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),L,32);
-  y=52;font(false,12,ink);para(x.lead,12,ink,6);
-  head('The four parts');
-  ORDER.forEach(k=>{const d=x.p[k];room(14);font(true,11,ink);doc.text(PARTS[k].name,L,y);bar(d.avg,PARTS[k].rgb);
-    const at=L+44,w=W-60,a=at+w*Math.max(0,d.avg-d.sd)/100,b=at+w*Math.min(100,d.avg+d.sd)/100;doc.setDrawColor(13,24,50);doc.setLineWidth(.5);doc.line(a,y-1.3,b,y-1.3);doc.line(a,y-2.5,a,y-.1);doc.line(b,y-2.5,b,y-.1);
-    font(true,13,ink);doc.text(String(d.avg),L+W,y,{align:'right'});font(false,8.5,mute);doc.text(VERY[band(d.avg)]+', '+partSpread(d.sd).toLowerCase(),L,y+4.2);y+=12});
-  font(false,9,mute);para('Scores run from 0 to 100. The dark line shows how far answers typically spread around the average.',9,mute,4.4);
+  y=52;para(x.lead,12,ink,6);
+  head('The seven dimensions');
+  ORDER.forEach(k=>{const v=x.d[k],c=PART[DIM[k].p].rgb;room(13);font(true,10.5,ink);doc.text(DIM[k].short,L,y);bar(v.avg,c);
+    const at=L+50,w=W-64,a=at+w*Math.max(0,v.avg-v.sd)/100,b=at+w*Math.min(100,v.avg+v.sd)/100;doc.setDrawColor(13,24,50);doc.setLineWidth(.5);doc.line(a,y-1.3,b,y-1.3);doc.line(a,y-2.5,a,y-.1);doc.line(b,y-2.5,b,y-.1);
+    font(true,12,ink);doc.text(String(v.avg),L+W,y,{align:'right'});font(false,8.5,mute);doc.text(partSpread(v.sd),L,y+4.2);y+=11});
+  font(false,9,mute);para('Scores run from 0 to 100. The dark line shows how far answers typically spread around the average. The Team Index averages the six personal dimensions; Climate describes the workplace and is scored separately.',9,mute,4.4);
   y+=4;doc.setFontSize(11);doc.setFont('helvetica','normal');const sl=doc.splitTextToSize(x.start,W-12),sh=14+sl.length*5.4;room(sh+4);
   doc.setFillColor(243,231,204);doc.rect(L,y,W,sh,'F');font(true,11,ink);doc.text('Where to start',L+6,y+8);font(false,11,ink);sl.forEach((l,i)=>doc.text(l,L+6,y+14+i*5.4));y+=sh+4;
   head('Profiles in the team');
   R.profiles.forEach(q=>{room(8);font(false,10.5,ink);doc.text(pname(q.k),L,y);bar(q.n/R.n*100,[184,134,42]);font(true,11,ink);doc.text(String(q.n),L+W,y,{align:'right'});y+=7.5});
-  if(R.profiles.some(q=>q.k==='other')){font(false,9,mute);para('A profile that only one person has is listed under Other profiles.',9,mute,4.4)}
+  if(R.profiles.some(q=>q.k==='other')){para('A profile that only one person has is listed under Other profiles.',9,mute,4.4)}
   doc.addPage();y=16;
-  [['Highest statements',x.top,s=>'Average '+s.avg.toFixed(1)+' of 5'],['Lowest statements',x.bottom,s=>'Average '+s.avg.toFixed(1)+' of 5'],['Where answers differ most',x.mixed,s=>'Average '+s.avg.toFixed(1)+', variation '+s.sd.toFixed(1)]].forEach(([t,ids,f])=>{
-    if(!ids.length)return;head(t);ids.forEach(i=>{room(13);font(false,10.5,ink);para(ITEMS[i][1],10.5,ink,5);font(false,9,mute);doc.text(f(R.statements[i]),L,y);y+=6.5})});
-  y+=4;head('All 20 statements');
-  font(false,9,mute);para('Average from 1 (strongly disagree) to 5 (strongly agree). Variation shows how much people differ: 0 means everyone gave the same answer.',9,mute,4.4);
+  [['Strongest points',x.top,avgText],['Weakest points',x.bottom,avgText],['Where answers differ most',x.mixed,(s,i)=>'Average '+s.avg.toFixed(1)+', variation '+s.sd.toFixed(1)]].forEach(([t,ids,f])=>{
+    if(!ids.length)return;head(t);ids.forEach(i=>{room(13);para(ITEMS[i][1],10.5,ink,5);font(false,9,mute);doc.text(f(R.statements[i],i),L,y);y+=6.5})});
+  y+=4;head('All 35 statements');
+  para('Average from 1 (strongly disagree) to 5 (strongly agree). Variation shows how much people differ: 0 means everyone gave the same answer. For statements marked "reverse-scored", agreeing lowers the score.',9,mute,4.4);
   const detail=R.statements[0].agr!=null;
-  ORDER.forEach(k=>{room(30);y+=4;font(true,12,PARTS[k].rgb);doc.text(PARTS[k].name,L,y);y+=6.5;
-    ITEMS.forEach((it,i)=>{if(it[0]!==k)return;const s=R.statements[i];font(false,10,ink);const n=doc.splitTextToSize(it[1],W-22).length;room(n*4.8+7);
+  ORDER.forEach(k=>{room(30);y+=4;font(true,12,PART[DIM[k].p].rgb);doc.text(DIM[k].name,L,y);y+=6.5;
+    ITEMS.forEach((it,i)=>{if(it[0]!==k)return;const s=R.statements[i];doc.setFontSize(10);const n=doc.splitTextToSize(it[1],W-22).length;room(n*4.8+7);
       font(true,12,ink);doc.text(s.avg.toFixed(1),L+W,y,{align:'right'});font(false,10,ink);para(it[1],10,ink,4.8,W-22);
-      font(false,8.5,mute);doc.text('Variation '+s.sd.toFixed(1)+(detail?'   |   '+s.agr+'% agree, '+s.neu+'% neutral, '+s.dis+'% disagree':''),L,y);y+=6.8})});
-  y+=3;font(false,8.5,mute);para((detail?'':$('rdetail').textContent+' ')+'This is a reflective development tool, not a validated psychological test. It shows totals only and should not be used to assess individuals or for hiring or promotion decisions.',8.5,mute,4.2);
+      font(false,8.5,mute);doc.text('Variation '+s.sd.toFixed(1)+(detail?'   |   '+s.agr+'% agree, '+s.neu+'% neutral, '+s.dis+'% disagree':'')+(REV[i]?'   |   reverse-scored':''),L,y);y+=6.8})});
+  y+=3;para((detail?'':$('rdetail').textContent+' ')+'This is a reflective development tool, not a validated psychological test. It shows totals only and should not be used to assess individuals or for hiring, selection or promotion decisions.',8.5,mute,4.2);
   const pages=doc.getNumberOfPages();for(let i=1;i<=pages;i++){doc.setPage(i);font(false,8.5,mute);doc.text(i+' / '+pages,L+W,290,{align:'right'})}
   return doc;
 }
