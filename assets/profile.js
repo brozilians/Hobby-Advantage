@@ -37,7 +37,7 @@ function drawR(){
   $('psum').textContent=P.sum+(ME.hobby?' Your report draws on your main activity: '+ME.hobby+'.':'');
   $('idx').textContent=indexOf(sc);
   const groups=[['R',['rec']],['D',['mas','cre','con','soc']],['T',['tra']],['C',['cli']]];
-  $('bars').innerHTML=groups.map(([g,ks])=>'<div class="pf-grp"><h4 style="color:'+PART[g].col+'">'+PART[g].name+'</h4>'+ks.map(k=>'<div class="pf-row pf-row-dim"><span>'+DIM[k].name+(k===p?'<i class="pf-weak pf-focus">focus</i>':'')+'</span><div class="pf-track"><div class="pf-fill" style="background:'+PART[g].col+';width:0" data-w="'+sc[k]+'"></div></div><span class="pf-num">'+sc[k]+'</span></div>').join('')+'</div>').join('');
+  $('bars').innerHTML=groups.map(([g,ks])=>'<div class="pf-grp"><h4 style="color:'+PART[g].col+'">'+PART[g].name+'</h4>'+ks.map(k=>'<div class="pf-row pf-row-dim"><span>'+DIM[k].name+(k===p?'<span class="pf-tag">focus</span>':'')+'</span><div class="pf-track"><div class="pf-fill" style="background:'+PART[g].col+';width:0" data-w="'+sc[k]+'"></div></div><span class="pf-num">'+sc[k]+'</span></div>').join('')+'</div>').join('');
   setTimeout(()=>document.querySelectorAll('#bars .pf-fill').forEach(f=>f.style.width=f.dataset.w+'%'),40);
   $('str').innerHTML=r.slice(0,2).map(k=>'<li><b>'+DIM[k].short+'</b> ('+sc[k]+'). '+DIM[k][band(sc[k])]+'</li>').join('');
   const edges=r.slice(-2).reverse();if(sc.cli<45)edges.push('cli');
@@ -45,7 +45,7 @@ function drawR(){
   $('phelp').textContent=P.help;
   $('plan').innerHTML=planOf(sc).map(s=>'<div class="pf-step"><span class="pf-wk">'+s.wk+'</span><p><b>'+esc(s.t)+'</b>'+esc(s.d)+'</p></div>').join('');
   $('dims').innerHTML=ORDER.map(k=>{const b=band(sc[k]),a=DIM[k].act,acts=b==='high'?[a[2]]:[a[0],a[1]];
-    return'<div class="pf-part" style="border-top:4px solid '+PART[DIM[k].p].col+'"><h3>'+DIM[k].name+'<small>'+bandName[b]+' · '+sc[k]+'/100</small></h3><p class="pf-def">'+DIM[k].def+'</p><p>'+DIM[k][b]+'</p><p class="pf-try">'+(b==='high'?'Keep it going':'Try next')+'</p><ul>'+acts.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'}).join('');
+    return'<div class="pf-dim" style="--c:'+PART[DIM[k].p].col+'"><h4>'+DIM[k].name+'<small>'+bandName[b]+' · '+sc[k]+'/100</small></h4><p class="pf-def">'+DIM[k].def+'</p><p>'+DIM[k][b]+'</p><p class="pf-try">'+(b==='high'?'Keep it going':'Try next')+'</p><ul>'+acts.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'}).join('');
   $('refl').innerHTML=REFL.map(x=>'<li>'+x+'</li>').join('');
   $('copied').textContent='';
   toCard();
@@ -72,7 +72,7 @@ $('copy').addEventListener('click',async()=>{
 
 function buildPdf(){
   const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});
-  const sc=scores(S.a),p=profileOf(sc),P=PROFILES[p],L=18,W=174,ink=[13,24,50],mute=[78,90,114];
+  const sc=scores(S.a),p=profileOf(sc),P=PROFILES[p],L=18,W=174,ink=[15,36,48],mute=[79,95,104],sand=[244,240,232];
   // The PDF's built-in font covers Western European letters; anything else is simplified.
   const safe=t=>String(t).replace(/[\u2018\u2019]/g,"'").replace(/[ŁłĐđıŒœ]/g,c=>({'Ł':'L','ł':'l','Đ':'D','đ':'d','ı':'i','Œ':'OE','œ':'oe'}[c])).replace(/[^\u0000-\u00ff]/g,c=>{const d=c.normalize('NFD').replace(/[\u0300-\u036f]/g,'');return /^[\u0000-\u00ff]+$/.test(d)?d:'?'});
   let y=0;
@@ -80,10 +80,10 @@ function buildPdf(){
   const need=h=>{if(y+h>280){doc.addPage();y=20}};
   const wrap=(t,size,col,lh,ind)=>{doc.setFontSize(size);doc.setTextColor(...col);doc.splitTextToSize(safe(t),W-(ind||0)).forEach(l=>{need(lh);doc.setFontSize(size);doc.setTextColor(...col);doc.text(l,L+(ind||0),y);y+=lh})};
   const head=t=>{need(18);y+=4;doc.setFont('helvetica','bold');doc.setFontSize(14);doc.setTextColor(...ink);T(t,L,y);y+=7;doc.setFont('helvetica','normal')};
-  doc.setFillColor(13,24,50);doc.rect(0,0,210,36,'F');
-  doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(255,255,255);T('The Hobby Advantage Assessment',L,17);
-  doc.setFontSize(9);doc.setTextColor(217,174,85);T('thehobbyadvantage.com/profile',L+W,17,{align:'right'});
-  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(174,184,203);
+  doc.setFillColor(15,36,48);doc.rect(0,0,210,36,'F');
+  doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(...sand);T('The Hobby Advantage Assessment',L,17);
+  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(201,211,214);T('thehobbyadvantage.com/profile',L+W,27,{align:'right'});
+  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(201,211,214);
   T((ME.fname?ME.fname+'  |  ':'')+(ME.hobby?ME.hobby+'  |  ':'')+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),L,27);
   y=50;doc.setFontSize(10);doc.setTextColor(...mute);T('Your profile',L,y);y+=9;
   doc.setFont('helvetica','bold');doc.setFontSize(22);doc.setTextColor(...ink);T(P.name,L,y);
@@ -91,20 +91,20 @@ function buildPdf(){
   wrap(P.sum+(ME.hobby?' Your report draws on your main activity: '+ME.hobby+'.':''),11,ink,5.4);y+=4;
   ORDER.forEach(k=>{const c=PART[DIM[k].p].rgb;need(10);
     doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(...ink);T(DIM[k].short,L,y+3.6);
-    doc.setFillColor(232,236,242);doc.roundedRect(L+30,y,W-44,5,2.5,2.5,'F');
+    doc.setFillColor(235,229,217);doc.roundedRect(L+30,y,W-44,5,2.5,2.5,'F');
     if(sc[k]>0){doc.setFillColor(...c);doc.roundedRect(L+30,y,Math.max(5,(W-44)*sc[k]/100),5,2.5,2.5,'F')}
     doc.setFontSize(12);T(String(sc[k]),L+W,y+4,{align:'right'});y+=9;});
   doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...mute);T('Teal: Restore   Amber: Develop   Coral: Transfer   Blue: Climate (scored separately from the Index)',L,y+1);y+=8;
   doc.setFontSize(11);const hl=doc.splitTextToSize(P.help,W-12),hh=14+hl.length*5.4;need(hh);
-  doc.setFillColor(243,231,204);doc.rect(L,y,W,hh,'F');doc.setFillColor(184,134,42);doc.rect(L,y,1.5,hh,'F');
-  doc.setFont('helvetica','bold');doc.setTextColor(...ink);T('What helps first',L+6,y+8);
+  doc.setFillColor(15,36,48);doc.rect(L,y,W,hh,'F');
+  doc.setFont('helvetica','bold');doc.setTextColor(...sand);T('What helps first',L+6,y+8);
   doc.setFont('helvetica','normal');hl.forEach((l,i)=>T(l,L+6,y+14+i*5.4));y+=hh+4;
   const r=ranked(sc),edges=r.slice(-2).reverse();if(sc.cli<45)edges.push('cli');
   head('Strengths and growth edges');
   r.slice(0,2).forEach(k=>wrap('Strength - '+DIM[k].short+' ('+sc[k]+'): '+DIM[k][band(sc[k])],10.5,ink,5));y+=1;
   edges.forEach(k=>wrap('Growth edge - '+DIM[k].short+' ('+sc[k]+'): '+DIM[k].act[0],10.5,ink,5));
   head('Your 30-day plan');
-  planOf(sc).forEach(s=>{need(12);doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(184,134,42);T(s.wk,L,y);doc.setTextColor(...ink);T(s.t,L+28,y);y+=5;doc.setFont('helvetica','normal');wrap(s.d,10.5,ink,5,28);y+=3});
+  planOf(sc).forEach(s=>{need(12);doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(232,88,58);T(s.wk,L,y);doc.setTextColor(...ink);T(s.t,L+28,y);y+=5;doc.setFont('helvetica','normal');wrap(s.d,10.5,ink,5,28);y+=3});
   head('Dimension by dimension');
   ORDER.forEach(k=>{const b=band(sc[k]),a=DIM[k].act;need(30);
     doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...PART[DIM[k].p].rgb);T(DIM[k].name,L,y);

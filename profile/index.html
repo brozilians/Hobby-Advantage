@@ -22,10 +22,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&family=Figtree:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=2">
-<link rel="stylesheet" href="/assets/profile.css?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="/assets/profile.css?v=4">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script defer src="/assets/profile-data.js?v=3"></script>
-<script defer src="/assets/profile.js?v=4"></script>
+<script defer src="/assets/profile.js?v=5"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -117,20 +118,20 @@
             <span class="pf-hint">Tip: keys 1 to 5 answer, Backspace goes back</span>
           </div>
         </div>
-        <div class="pf-card" id="result" aria-live="polite" hidden>
+        <div class="pf-card pf-report" id="result" aria-live="polite" hidden>
           <div class="pf-top">
-            <div><span class="label" id="kick">Your profile is</span><h2 class="pf-name" id="pname"></h2><p class="pf-lead" id="psum"></p></div>
+            <div><div class="pf-hand" id="kick">Your profile is</div><h2 class="pf-name" id="pname"></h2><p class="pf-lead" id="psum"></p></div>
             <div class="pf-index"><strong id="idx"></strong><span>Hobby Advantage Index<br>out of 100</span></div>
           </div>
           <h3 class="pf-sec">Your seven dimensions</h3>
           <div id="bars"></div>
           <p class="pf-hintline">The Index averages your six personal dimensions. Climate is scored separately because it describes your workplace, not you.</p>
           <h3 class="pf-sec">Strengths and growth edges</h3>
-          <div class="pf-parts">
-            <div class="pf-part"><h3>Your strongest dimensions</h3><ul id="str"></ul></div>
-            <div class="pf-part"><h3>Your growth edges</h3><ul id="gro"></ul></div>
+          <div class="pf-duo">
+            <div class="pf-box"><h4>Your strongest dimensions</h4><ul id="str"></ul></div>
+            <div class="pf-box"><h4>Your growth edges</h4><ul id="gro"></ul></div>
           </div>
-          <div class="pf-help"><h3>What helps first</h3><p id="phelp"></p></div>
+          <div class="pf-help pf-help-navy"><h4>What helps first</h4><p id="phelp"></p></div>
           <h3 class="pf-sec">Your 30-day plan</h3>
           <div class="pf-plan" id="plan"></div>
           <h3 class="pf-sec">Dimension by dimension</h3>

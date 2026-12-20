@@ -158,3 +158,57 @@
   .pf-row-dim{grid-template-columns:minmax(0,1fr) 2.6em!important}
   .pf-row-dim .pf-track{grid-column:1/-1;grid-row:2}
 }
+
+/* ---------- the personal report, in the assessment's own design (navy, warm sand, coral) ---------- */
+.pf-report{
+  --r-bg:#fffdf9;--r-soft:#ebe5d9;--r-ink:#0F2430;--r-mute:#4f5f68;--r-line:#ddd5c6;--r-navy:#0F2430;--r-sand:#F4F0E8;--r-acc:#e8583a;
+  --pf-r:#1c9a9c;--pf-d:#d9902a;--pf-t:#e8583a;--pf-c:#3d6fb6;
+  background:var(--r-bg);color:var(--r-ink);border-color:var(--r-line);border-radius:18px;box-shadow:0 12px 32px rgb(15 36 48 / .14);
+  font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pf-report{--r-bg:#132a37;--r-soft:#1a3544;--r-ink:#F4F0E8;--r-mute:#a9b8bf;--r-line:#28465a}}
+:root[data-theme="dark"] .pf-report{--r-bg:#132a37;--r-soft:#1a3544;--r-ink:#F4F0E8;--r-mute:#a9b8bf;--r-line:#28465a}
+.pf-report h2,.pf-report h3,.pf-report h4{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:0;color:inherit}
+.pf-report .pf-hand{font:600 26px/1.2 Caveat,cursive;color:var(--r-acc)}
+.pf-report .pf-name{font-size:clamp(34px,5.6vw,52px);line-height:1.08;margin:2px 0 12px}
+.pf-report .pf-lead{font-size:18px;color:var(--r-ink);max-width:58ch}
+.pf-report .pf-index{background:var(--r-navy);color:var(--r-sand);border-radius:16px;padding:16px 20px;min-width:150px}
+.pf-report .pf-index strong{font:700 52px/1 Fraunces,Georgia,serif}
+.pf-report .pf-index span{color:#c9d3d6;font-size:13px}
+.pf-report .pf-sec{font-size:clamp(21px,3vw,26px);margin:36px 0 14px}
+.pf-report .pf-hintline{color:var(--r-mute);font-size:14px}
+.pf-report .pf-grp h4{font:700 14px/1.3 "DM Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;margin:0 0 8px}
+.pf-report .pf-row-dim{grid-template-columns:12.5em minmax(0,1fr) 2.6em}
+.pf-report .pf-row-dim > span:first-child{font-weight:600}
+.pf-report .pf-track{background:var(--r-soft)}
+.pf-report .pf-num{font:700 20px/1 "DM Sans",system-ui,sans-serif}
+.pf-report .pf-tag{font-size:12px;font-weight:700;margin-left:6px;color:var(--r-acc)}
+.pf-report .pf-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pf-report .pf-box{border-radius:14px;padding:18px 20px;background:var(--r-soft)}
+.pf-report .pf-box h4{margin:0 0 8px;font-size:19px}
+.pf-report .pf-box ul{margin:0;padding-left:1.1em}
+.pf-report .pf-box li{margin-bottom:6px}
+.pf-report .pf-help-navy{margin-top:18px;padding:18px 20px;border-radius:14px;background:var(--r-navy);color:var(--r-sand);display:block}
+.pf-report .pf-help-navy h4{margin:0 0 6px;font-size:19px}
+.pf-report .pf-help-navy p{margin:0}
+.pf-report .pf-plan{gap:12px}
+.pf-report .pf-wk{background:var(--r-acc);color:#fff;border-radius:10px;padding:8px 12px;font:700 14px/1.2 "DM Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none}
+.pf-report .pf-dims{gap:14px}
+.pf-report .pf-dim{border:1px solid var(--r-line);border-radius:14px;padding:18px 20px;border-top:5px solid var(--c)}
+.pf-report .pf-dim h4{margin:0;font-size:20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pf-report .pf-dim h4 small{font:600 14px/1.6 "DM Sans",system-ui,sans-serif;color:var(--r-mute)}
+.pf-report .pf-dim .pf-def{color:var(--r-mute);font-size:14px;margin:4px 0 10px}
+.pf-report .pf-dim p{margin:0 0 10px}
+.pf-report .pf-dim ul{margin:0;padding-left:1.1em}
+.pf-report .pf-dim li{margin-bottom:4px}
+.pf-report .pf-try{font-weight:700;font-size:14px;margin:0 0 4px}
+.pf-report .pf-refl li{margin-bottom:8px}
+.pf-report .btn{border-radius:999px;font:700 16px/1 "DM Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;min-height:48px;padding:0 22px}
+.pf-report .btn-gold{background:var(--r-acc);color:#fff;border-color:var(--r-acc)}
+.pf-report .btn-gold:hover{background:#d14a2e}
+.pf-report .btn-line{border:1.5px solid var(--r-line);color:var(--r-ink);background:none}
+.pf-report #copied,.pf-report .pf-saved{color:var(--r-mute)}
+@media (max-width:620px){
+  .pf-report .pf-duo{grid-template-columns:minmax(0,1fr)}
+  .pf-report .pf-row-dim{grid-template-columns:minmax(0,1fr) 2.6em}
+}
