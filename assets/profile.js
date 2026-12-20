@@ -126,7 +126,9 @@ $('pdf').addEventListener('click',()=>{
 /* ---------- saving the answers, and team codes ---------- */
 const nonce=()=>{const b=new Uint8Array(16);crypto.getRandomValues(b);return [...b].map(x=>x.toString(16).padStart(2,'0')).join('')};
 const PUBLIC_KEY='hap-assessment2-sent';
-let sending=null;
+let sending=null,busy=false;
+// While answers are on their way, warn before the page is closed, so nobody loses them by leaving too early.
+window.addEventListener('beforeunload',e=>{if(busy){e.preventDefault();e.returnValue=''}});
 const status=(t,retry)=>{$('saved').textContent=t;$('resend').hidden=!retry};
 
 async function send(){
@@ -134,8 +136,11 @@ async function send(){
   if(!TEAM&&store.get(PUBLIC_KEY)){status('You have already taken part on this device, so this round was not stored again.');return}
   // Only the answers are sent. Your first name and activity stay on this page.
   sending=sending||Object.assign({type:'answer',a:S.a.join(','),n:nonce()},TEAM?{code:TEAM.code,t:TOKEN}:{});
-  status(TEAM?'Adding your answers to the team result…':'Saving your answers anonymously…');
-  const out=await api(sending,6);
+  status(TEAM?'Adding your answers to the team result… Please keep this page open for a moment.':'Saving your answers anonymously… Please keep this page open for a moment.');
+  busy=true;
+  // Up to 9 tries, about 2 minutes in all: enough when a whole room finishes in the same second.
+  const out=await api(sending,9);
+  busy=false;
   if(out.ok){sending=null;store.set(TEAM?'hap-team-'+TEAM.code:PUBLIC_KEY,'1');
     status(TEAM?'Your answers were added anonymously to the result for '+TEAM.team+'. Only you can see this page, so download your PDF if you want to keep it.':'Your answers were saved anonymously. Thank you.');return}
   if(out.reason==='closed'){sending=null;status('The form for '+TEAM.team+' closed before you finished, so your answers were not added. Your own report is below.');return}
