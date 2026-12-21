@@ -281,6 +281,10 @@ button[disabled]{opacity:.6;cursor:progress}
 .pkg-foot{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:24px}
 .card .meta{font:600 .8rem/1.3 var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .card .btn{justify-self:start;margin-top:6px}
+.card-grid.talks{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card-grid.talks .card .btn{align-self:end}
+@media (max-width:1060px){.card-grid.talks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.card-grid.talks{grid-template-columns:1fr}}
 .four-q{margin:0;padding-left:1.2em;display:grid;gap:8px;color:var(--muted)}
 /* PLACEHOLDERS: text Welton must replace or remove before the page is published */
 .ph{display:inline-block;border:1.5px dashed #C0392B;color:#C0392B;background:#FDF1EF;padding:.2em .6em;border-radius:3px;font:600 .9rem/1.4 var(--f-body)}
