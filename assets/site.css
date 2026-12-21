@@ -251,6 +251,12 @@ button[disabled]{opacity:.6;cursor:progress}
 .article-item h2 a,.article-item h3 a{text-decoration:none}
 .article-item h2 a:hover,.article-item h3 a:hover{color:var(--gold)}
 .article-item p{color:var(--muted)}
+.pillars-note{margin-top:24px;color:var(--muted);font-size:1.05rem;max-width:68ch}
+.prose a.btn-gold{color:#0D1832}
+.prose .article-cta{margin-top:12px}
+.prose .sources{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:10px;font-size:.84rem}
+.prose .sources ul{gap:6px}
+.prose .sources li{overflow-wrap:anywhere}
 .svc-links{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .svc-links a{font-size:.92rem;color:var(--muted)}
 .svc-links a:hover{color:var(--ink)}
