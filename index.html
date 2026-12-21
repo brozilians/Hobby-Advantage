@@ -80,12 +80,12 @@
    "about": [
     "Leadership",
     "Hobbies",
-    "Discipline",
-    "Perspective",
-    "Resilience",
-    "Purpose"
+    "Restore",
+    "Develop",
+    "Transfer",
+    "Climate"
    ],
-   "description": "How serious hobbies such as photography, music, climbing, tennis, cycling, sailing, running, football, snowboarding, strength training and surfing build the discipline, perspective, resilience and purpose that great leadership runs on.",
+   "description": "What eleven hobbies, from photography, music and climbing to tennis, cycling, sailing, running, football, snowboarding, strength training and surfing, teach about leading people at work, and the four things that bring it back to work: Restore, Develop, Transfer and Climate. Out in May 2027.",
    "sameAs": [
     "https://www.instagram.com/thehobbyadvantage/"
    ]
@@ -105,6 +105,17 @@
     "@type": "OfferCatalog",
     "name": "Consulting and speaking",
     "itemListElement": [
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "The Hobby Advantage Program",
+       "description": "A package for companies: a team assessment, a tailored keynote with a half-day workshop, and follow-up sessions.",
+       "provider": {
+        "@id": "https://thehobbyadvantage.com/#welton"
+       }
+      }
+     },
      {
       "@type": "Offer",
       "itemOffered": {
@@ -132,7 +143,7 @@
       "itemOffered": {
        "@type": "Service",
        "name": "Leadership Keynote",
-       "description": "A keynote for corporate events, leadership gatherings and professional associations on creativity, engagement and purposeful performance.",
+       "description": "Three talks for corporate events, leadership gatherings and professional associations: a 45-minute executive keynote, a 15-minute keynote and a book talk, built on Restore, Develop, Transfer and Climate.",
        "provider": {
         "@id": "https://thehobbyadvantage.com/#welton"
        }
@@ -180,7 +191,7 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 </head>
 <body>
 
@@ -196,18 +207,18 @@
   <section class="hero" aria-labelledby="h-hero">
     <div class="wrap">
       <div class="hero-copy">
-        <span class="label">A new book by Welton Barbosa</span>
+        <span class="label">A new book by Welton Barbosa · Out May 2027</span>
         <h1 id="h-hero">The best leaders are made <em>somewhere else.</em></h1>
         <p class="lede"><strong style="color:var(--on-navy)">The Hobby Advantage</strong> shows how the surfboard, the bike, the camera and the piano build the habits that great leadership runs on, and how to bring them back to your team on Monday morning.</p>
         <div class="hero-ctas">
-          <a class="btn btn-gold" href="#contact">Get launch updates</a>
+          <a class="btn btn-gold" href="#contact">Join the waitlist</a>
           <a class="btn btn-line" href="#consulting">Work with Welton</a>
         </div>
-        <div class="pillars-strip" aria-label="The four pillars"><span>Discipline</span><span>Perspective</span><span>Resilience</span><span>Purpose</span><b>Built outside the boardroom</b></div>
+        <div class="pillars-strip" aria-label="The Hobby Advantage Framework"><span>Restore</span><span>Develop</span><span>Transfer</span><span>Climate</span><b>The weakest limits the rest</b></div>
       </div>
       <div class="hero-art">
         <img src="img/book.jpg" alt="The Hobby Advantage book, surrounded by a camera, tennis ball, model sailboat and cycling gear" width="1400" height="933">
-        <span class="tag">Coming soon</span>
+        <span class="tag">Out May 2027</span>
       </div>
     </div>
   </section>
@@ -220,20 +231,20 @@
           <span class="label">The idea</span>
           <h2 id="h-book">Your best leadership training may not happen at work.</h2>
         </div>
-        <p class="lede">Ask a strong leader where they learned patience under pressure, and the answer is often a mountain trail, a sailing race or a long hour at the piano. The book looks at what serious hobbies teach, and turns it into a practical philosophy for teams that want to think boldly, work creatively and perform at their best.</p>
+        <p class="lede">Ask a strong leader where they learned patience under pressure, and the answer is often a mountain trail, a sailing race or a long hour at the piano. The book looks at what serious hobbies teach, and turns it into a practical philosophy for teams that want to think boldly, work creatively and perform at their best. What people learn there only reaches work when four things hold, and the weakest of the four limits the other three.</p>
       </div>
 
       <div class="pillars" id="pillars">
-        <div class="pillar" data-p="Discipline"><span class="count"></span><h3>Discipline</h3><p>Showing up, tracking progress and improving in small, steady steps.</p></div>
-        <div class="pillar" data-p="Perspective"><span class="count"></span><h3>Perspective</h3><p>Changing the angle, reading conditions and seeing the whole picture.</p></div>
-        <div class="pillar" data-p="Resilience"><span class="count"></span><h3>Resilience</h3><p>Falling, resetting and going again without losing your nerve.</p></div>
-        <div class="pillar" data-p="Purpose"><span class="count"></span><h3>Purpose</h3><p>Knowing what the effort is for, and bringing others with you.</p></div>
+        <div class="pillar" data-p="Restore"><span class="count"></span><h3>Restore</h3><p>Recovery is part of the work. Time outside work refills the energy and attention work uses up.</p></div>
+        <div class="pillar" data-p="Develop"><span class="count"></span><h3>Develop</h3><p>Be a beginner somewhere. Hobbies build skill and judgement where failure is cheap.</p></div>
+        <div class="pillar" data-p="Transfer"><span class="count"></span><h3>Transfer</h3><p>Ask where else it applies. A lesson from Saturday only helps on Monday if someone carries it over.</p></div>
+        <div class="pillar" data-p="Climate"><span class="count"></span><h3>Climate</h3><p>Make it safe to try. The workplace lets new capability in, or quietly shuts it out.</p></div>
       </div>
 
       <div class="picker">
         <div>
           <h3>What does your hobby teach you?</h3>
-          <p class="sub">Pick the one you love. See the leadership habit it is quietly building.</p>
+          <p class="sub">Pick the one you love. See what it teaches, and which part of the framework it speaks to.</p>
           <div class="chips" id="chips" role="group" aria-label="Choose a hobby"></div>
         </div>
         <div class="result" id="result" aria-live="polite"></div>
@@ -273,16 +284,32 @@
           <div class="svc-body">
             <h3>Leadership Keynote</h3>
             <p class="for"><b>For</b> conferences, offsites and associations</p>
-            <p class="desc">An energizing keynote drawn from The Hobby Advantage: creativity, engagement, purposeful performance and building teams that achieve more. Tailored to your audience and goals.</p>
-            <div class="svc-links"><button class="more" type="button" data-svc="Leadership Keynote">Check availability →</button><a href="/speaking/">About the keynote</a></div>
+            <p class="desc">Three talks drawn from The Hobby Advantage: a 45-minute executive keynote, a 15-minute keynote and a book talk. Each is built on Restore, Develop, Transfer and Climate, and tailored to your audience.</p>
+            <div class="svc-links"><button class="more" type="button" data-svc="Leadership Keynote">Check availability →</button><a href="/speaking/">About the talks</a></div>
           </div>
         </article>
       </div>
+      <div class="pkg-head" id="program">
+        <span class="label">For companies</span>
+        <h3>The Hobby Advantage Program</h3>
+        <p class="lede">Rather than one talk and a discovery call, one package that takes a leadership team from a keynote to lasting change.</p>
+      </div>
+      <div class="package"><div><span class="when">Before</span><h3>Team assessment</h3><p>Everyone takes the Hobby Advantage Assessment with your team code. Each person gets a private report and a 30-day plan. Leaders get an anonymous team picture.</p></div><div><span class="when">On the day</span><h3>Keynote and workshop</h3><p>The 45-minute executive keynote, tailored with one story from your organization, then a half-day workshop where leaders turn Restore, Develop, Transfer and Climate into team commitments.</p></div><div><span class="when">After</span><h3>Follow-up sessions</h3><p>Follow-up sessions with your leaders, and the assessment run again after 90 days to see what changed.</p></div></div>
+      <div class="pkg-foot"><button class="btn btn-gold" type="button" data-svc="The Hobby Advantage Program">Ask about the program</button><span class="ph">[PRICE PLACEHOLDER: add the program fee, for example “from €…”, or delete this line]</span></div>
       <ol class="steps" aria-label="How working together starts">
         <li><div><b>Share your priorities</b><span>Tell Welton about your team, goals and current challenges.</span></div></li>
         <li><div><b>Discovery call</b><span>A short conversation to understand what success looks like.</span></div></li>
         <li><div><b>A tailored proposal</b><span>You receive a program outline or speaking proposal built for you.</span></div></li>
       </ol>
+      <p style="margin-top:32px">Are you a coach or facilitator? <a href="/coaches/" style="color:var(--gold)">Use The Hobby Advantage with your own clients →</a></p>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS: placeholders until there are real quotes -->
+  <section class="alt" aria-labelledby="h-quotes">
+    <div class="wrap">
+      <div class="section-head"><span class="label">What clients say</span><h2 id="h-quotes">In their words</h2></div>
+      <div class="quotes"><div class="ph-block"><b>Testimonial placeholder</b><p>Add a real quote from a client or event organizer, with their name, role and organization, and their permission to publish it. Until you have one, delete this section.</p></div><div class="ph-block"><b>Testimonial placeholder</b><p>Add a real quote from a client or event organizer, with their name, role and organization, and their permission to publish it. Until you have one, delete this section.</p></div></div>
     </div>
   </section>
 
@@ -295,7 +322,7 @@
         <h2 id="h-about">Meet Welton Barbosa</h2>
         <p>Welton Barbosa is an author, researcher and leadership consultant. He works with executives and teams in Dublin, Oslo and across Europe who want to think boldly, work creatively and perform at their best.</p>
         <p>His research for The Hobby Advantage looks at how the pursuits people love outside work shape the way they lead inside it, and how organizations can put that advantage to use.</p>
-        <p class="quote">Discipline, perspective, resilience and purpose. Built outside the boardroom.</p>
+        <p class="quote">Restore, Develop, Transfer, Climate. The weakest of the four limits the other three.</p>
         <p><a href="/about/" style="color:var(--gold)">Read more about Welton →</a></p>
         <div class="about-actions"><a class="btn btn-ink" href="#contact">Start a conversation</a><div class="social"><a href="https://www.linkedin.com/in/weltonluizbarbosa/" target="_blank" rel="noopener me" aria-label="Welton Barbosa on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/thehobbyadvantage/" target="_blank" rel="noopener me" aria-label="The Hobby Advantage on Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></div></div>
       </div>
@@ -306,7 +333,7 @@
   <section class="home-articles alt" aria-labelledby="h-articles">
     <div class="wrap">
       <div class="section-head"><span class="label">Articles</span><h2 id="h-articles">Ideas from the book</h2></div>
-      <div class="article-list"><article class="article-item"><h3><a href="/articles/why-the-best-leaders-are-made-somewhere-else/">Why the best leaders are made somewhere else</a></h3><p>Leadership skills are often built far from the office. Welton Barbosa on how serious hobbies train discipline, perspective, resilience and purpose.</p></article><article class="article-item"><h3><a href="/articles/learning-to-see-photography-music-climbing/">Learning to see: what photography, music and climbing teach leaders</a></h3><p>The first part of The Hobby Advantage is about attention. How photography, music and climbing train leaders to notice what others miss.</p></article><article class="article-item"><h3><a href="/articles/learning-with-others-tennis-cycling-sailing/">Learning with others: leadership lessons from tennis, cycling and sailing</a></h3><p>The second part of The Hobby Advantage looks at what changes once other people are involved: reading the other side, sharing the load and working as a crew.</p></article></div>
+      <div class="article-list"><article class="article-item"><h3><a href="/articles/why-the-best-leaders-are-made-somewhere-else/">Why the best leaders are made somewhere else</a></h3><p>Leadership skills are often built far from the office. Welton Barbosa on why, and on the four things that bring them back to work: Restore, Develop, Transfer and Climate.</p></article><article class="article-item"><h3><a href="/articles/learning-to-see-photography-music-climbing/">Learning to see: what photography, music and climbing teach leaders</a></h3><p>The first part of The Hobby Advantage is about attention. How photography, music and climbing train leaders to notice what others miss.</p></article><article class="article-item"><h3><a href="/articles/learning-with-others-tennis-cycling-sailing/">Learning with others: leadership lessons from tennis, cycling and sailing</a></h3><p>The second part of The Hobby Advantage looks at what changes once other people are involved: reading the other side, sharing the load and working as a crew.</p></article></div>
       <p style="margin-top:24px"><a class="btn btn-line" href="/articles/">All articles</a></p>
     </div>
   </section>
@@ -317,14 +344,15 @@
       <div class="launch">
         <span class="label">Stay in touch</span>
         <h2 id="h-contact">Be first to read it.</h2>
-        <p class="lede">Join the launch list for the release date, early chapters and new ideas on leading creative teams.</p>
+        <p class="lede">The Hobby Advantage is out in May 2027. Join the waitlist for the publication date, early chapters and new ideas on leading creative teams.</p>
+        <p><span class="ph">[PRE-ORDER PLACEHOLDER: add the pre-order link when it exists, or delete this line]</span></p>
         <div class="launch-box">
           <form id="newsletter" novalidate>
             <div class="field"><label for="nl-email">Email address</label><input id="nl-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></div>
             <label class="check"><input id="nl-consent" name="consent" type="checkbox" required> Yes, I agree to receive emails about the book and Welton's work. You can unsubscribe at any time.</label>
             <div class="hp" aria-hidden="true"><label for="nl-website">Website</label><input id="nl-website" name="website" tabindex="-1" autocomplete="off"></div>
             <p class="form-status" role="alert" hidden></p>
-            <div><button class="btn btn-gold" type="submit">Join the list</button></div>
+            <div><button class="btn btn-gold" type="submit">Join the waitlist</button></div>
           </form>
         </div>
       </div>
@@ -345,9 +373,11 @@
           </div>
           <div class="field"><label for="q-service">I'm interested in</label>
             <select id="q-service" name="service">
+              <option>The Hobby Advantage Program</option>
               <option>Executive Leadership Coaching</option>
               <option>High-Performance Teams</option>
               <option>Leadership Keynote</option>
+              <option>Coach or facilitator</option>
               <option>Something else</option>
             </select>
           </div>
@@ -362,9 +392,9 @@
   <!-- PROFILE -->
   <section class="home-profile" aria-labelledby="h-profile">
     <div class="wrap">
-      <div><span class="label">Self-assessment</span><h2 id="h-profile">What is your Hobby Advantage Profile?</h2>
-      <p class="lede">Answer 20 statements in about five minutes and see how your life outside work feeds your work. You get a personal profile and a PDF to keep.</p></div>
-      <a class="btn btn-ink" href="/profile/">Take the profile</a>
+      <div><span class="label">Self-assessment</span><h2 id="h-profile">Take the Hobby Advantage Assessment</h2>
+      <p class="lede">Answer 35 statements in about seven minutes and see how your life outside work is building you as a professional. You get a personal report, a 30-day plan and a PDF to keep.</p></div>
+      <a class="btn btn-ink" href="/profile/">Take the assessment</a>
     </div>
   </section>
 </main>
@@ -372,12 +402,12 @@
 <footer>
   <div class="wrap">
     <a class="logo" href="/" aria-label="Back to home"><img src="/img/logo.png" alt="Welton Barbosa" width="900" height="130"></a>
-    <nav aria-label="Footer"><a href="/#book">The Book</a><a href="/consulting/">Consulting</a><a href="/speaking/">Speaking</a><a href="/about/">About</a><a href="/articles/">Articles</a><a href="/profile/">The Assessment</a><a href="/#contact">Contact</a></nav>
+    <nav aria-label="Footer"><a href="/#book">The Book</a><a href="/consulting/">Consulting</a><a href="/speaking/">Speaking</a><a href="/coaches/">For Coaches</a><a href="/about/">About</a><a href="/articles/">Articles</a><a href="/profile/">The Assessment</a><a href="/#contact">Contact</a></nav>
     <div class="social social-sm"><a href="https://www.linkedin.com/in/weltonluizbarbosa/" target="_blank" rel="noopener me" aria-label="Welton Barbosa on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/thehobbyadvantage/" target="_blank" rel="noopener me" aria-label="The Hobby Advantage on Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></div>
     <span>© 2026 Welton Barbosa · Leadership consultant, keynote speaker and author · Dublin · Oslo · Europe</span>
   </div>
 </footer>
 
-<script src="app.js" defer></script>
+<script src="app.js?v=2" defer></script>
 </body>
 </html>

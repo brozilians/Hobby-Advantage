@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&family=Figtree:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -101,6 +101,37 @@
    "serviceType": "Leadership consulting"
   },
   {
+   "@type": "Service",
+   "name": "The Hobby Advantage Program",
+   "description": "A package for companies: a team assessment, a tailored keynote with a half-day workshop, and follow-up sessions.",
+   "provider": {
+    "@id": "https://thehobbyadvantage.com/#welton"
+   },
+   "areaServed": [
+    {
+     "@type": "City",
+     "name": "Dublin",
+     "containedInPlace": {
+      "@type": "Country",
+      "name": "Ireland"
+     }
+    },
+    {
+     "@type": "City",
+     "name": "Oslo",
+     "containedInPlace": {
+      "@type": "Country",
+      "name": "Norway"
+     }
+    },
+    {
+     "@type": "Continent",
+     "name": "Europe"
+    }
+   ],
+   "serviceType": "Leadership consulting"
+  },
+  {
    "@type": "FAQPage",
    "mainEntity": [
     {
@@ -132,7 +163,15 @@
      "name": "How does The Hobby Advantage connect to the consulting?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The book’s four pillars, discipline, perspective, resilience and purpose, give the coaching and team programs a practical framework that people recognise from their own lives outside work."
+      "text": "The coaching and team programs use the Hobby Advantage Framework: Restore, Develop, Transfer and Climate. What people learn outside work only reaches work when all four hold, and the weakest of the four limits the other three."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is The Hobby Advantage Program?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A package for companies that combines a team assessment, the executive keynote with a half-day workshop, and follow-up sessions, with the assessment run again after 90 days."
      }
     }
    ]
@@ -173,11 +212,23 @@
       <span class="label">Leadership consulting</span>
       <h1>Leadership consulting for teams that want to perform at their best</h1>
       <p class="lede">Executive coaching and team development by Welton Barbosa, author of The Hobby Advantage. Working with leaders and teams in Dublin, Oslo and across Europe.</p>
-      <div class="hero-ctas"><a class="btn btn-gold" href="/#contact">Request a discovery call</a><a class="btn btn-line" href="/speaking/">Keynote speaking</a></div>
+      <div class="hero-ctas"><a class="btn btn-gold" href="#program">See the program for companies</a><a class="btn btn-line" href="/speaking/">Keynote speaking</a></div>
     </div>
   </section>
 
-  <section>
+  <section id="program">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">For companies</span>
+        <h2>The Hobby Advantage Program</h2>
+        <p class="lede">One package that takes a whole leadership team from a keynote to lasting change: a team assessment, the keynote and a workshop, and follow-up sessions.</p>
+      </div>
+      <div class="package"><div><span class="when">Before</span><h3>Team assessment</h3><p>Everyone takes the Hobby Advantage Assessment with your team code. Each person gets a private report and a 30-day plan. Leaders get an anonymous team picture.</p></div><div><span class="when">On the day</span><h3>Keynote and workshop</h3><p>The 45-minute executive keynote, tailored with one story from your organization, then a half-day workshop where leaders turn Restore, Develop, Transfer and Climate into team commitments.</p></div><div><span class="when">After</span><h3>Follow-up sessions</h3><p>Follow-up sessions with your leaders, and the assessment run again after 90 days to see what changed.</p></div></div>
+      <div class="pkg-foot"><a class="btn btn-gold" href="/#contact">Ask about the program</a><span class="ph">[PRICE PLACEHOLDER: add the program fee, for example “from €…”, or delete this line]</span></div>
+    </div>
+  </section>
+
+  <section class="alt">
     <div class="wrap split">
       <div class="prose">
         <span class="label">For leaders</span>
@@ -195,7 +246,7 @@
     </div>
   </section>
 
-  <section class="alt">
+  <section>
     <div class="wrap split flip">
       <div class="prose">
         <span class="label">For teams</span>
@@ -214,23 +265,19 @@
     </div>
   </section>
 
-  <section>
+  <section class="alt">
     <div class="wrap">
       <div class="section-head">
         <span class="label">The approach</span>
-        <h2>Built on four pillars from The Hobby Advantage</h2>
-        <p class="lede">People already know these habits from the things they love doing outside work. The programs help bring them back to the team.</p>
+        <h2>Built on the Hobby Advantage Framework</h2>
+        <p class="lede">What people learn outside work only reaches work when four things hold. The weakest of the four limits the other three.</p>
       </div>
-      <div class="card-grid">
-        <div class="card"><h3>Discipline</h3><p>Showing up, tracking progress and improving in small, steady steps.</p></div>
-        <div class="card"><h3>Perspective</h3><p>Changing the angle, reading conditions and seeing the whole picture.</p></div>
-        <div class="card"><h3>Resilience</h3><p>Falling, resetting and going again without losing your nerve.</p></div>
-        <div class="card"><h3>Purpose</h3><p>Knowing what the effort is for, and bringing others with you.</p></div>
-      </div>
+      <div class="card-grid"><div class="card"><span class="label">Recovery is part of the work</span><h3>Restore</h3><p>Time outside work refills the energy and attention work uses up. Recovery is part of the work, not a reward for finishing it.</p></div><div class="card"><span class="label">Be a beginner somewhere</span><h3>Develop</h3><p>Hobbies build real skill and judgement in a place where the challenge is chosen, the feedback is instant and failure is cheap.</p></div><div class="card"><span class="label">Ask where else it applies</span><h3>Transfer</h3><p>A lesson learned on Saturday is not automatically used on Monday. Someone has to ask where else it applies.</p></div><div class="card"><span class="label">Make it safe to try</span><h3>Climate</h3><p>The workplace lets that capability in, or quietly shuts it out. People only bring something new where trying it does not cost them.</p></div></div>
+      <p style="margin-top:24px">Are you a coach or facilitator? <a href="/coaches/" style="color:var(--gold)">Use the framework with your own clients →</a></p>
     </div>
   </section>
 
-  <section class="alt">
+  <section>
     <div class="wrap">
       <div class="section-head"><span class="label">How it works</span><h2>From first message to tailored program</h2></div>
       <ol class="steps" aria-label="How working together starts">
@@ -238,6 +285,13 @@
         <li><div><b>Discovery call</b><span>A short conversation to understand what success looks like.</span></div></li>
         <li><div><b>A tailored proposal</b><span>You receive a program outline built for your leaders or team.</span></div></li>
       </ol>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head"><span class="label">What clients say</span><h2>In their words</h2></div>
+      <div class="quotes"><div class="ph-block"><b>Testimonial placeholder</b><p>Add a real quote from a client or event organizer, with their name, role and organization, and their permission to publish it. Until you have one, delete this section.</p></div><div class="ph-block"><b>Testimonial placeholder</b><p>Add a real quote from a client or event organizer, with their name, role and organization, and their permission to publish it. Until you have one, delete this section.</p></div></div>
     </div>
   </section>
 
@@ -254,7 +308,7 @@
         <h2>Frequently asked</h2>
       </div>
     </div>
-    <div class="wrap" style="margin-top:8px"><div class="faq"><details><summary>Who is executive leadership coaching for?</summary><p>Corporate leaders who want to improve decision-making, team engagement, communication and overall leadership effectiveness. Sessions are tailored to each leader’s goals.</p></details><details><summary>How does a coaching or team program start?</summary><p>You share your leadership priorities or your team’s size, objectives and current challenges through the inquiry form. Welton follows up with a discovery call and then sends a tailored program outline.</p></details><details><summary>Do you work outside Dublin and Oslo?</summary><p>Yes. Welton works with leaders and teams in Dublin, Oslo and across Europe, on site or online.</p></details><details><summary>How does The Hobby Advantage connect to the consulting?</summary><p>The book’s four pillars, discipline, perspective, resilience and purpose, give the coaching and team programs a practical framework that people recognise from their own lives outside work.</p></details></div></div>
+    <div class="wrap" style="margin-top:8px"><div class="faq"><details><summary>Who is executive leadership coaching for?</summary><p>Corporate leaders who want to improve decision-making, team engagement, communication and overall leadership effectiveness. Sessions are tailored to each leader’s goals.</p></details><details><summary>How does a coaching or team program start?</summary><p>You share your leadership priorities or your team’s size, objectives and current challenges through the inquiry form. Welton follows up with a discovery call and then sends a tailored program outline.</p></details><details><summary>Do you work outside Dublin and Oslo?</summary><p>Yes. Welton works with leaders and teams in Dublin, Oslo and across Europe, on site or online.</p></details><details><summary>How does The Hobby Advantage connect to the consulting?</summary><p>The coaching and team programs use the Hobby Advantage Framework: Restore, Develop, Transfer and Climate. What people learn outside work only reaches work when all four hold, and the weakest of the four limits the other three.</p></details><details><summary>What is The Hobby Advantage Program?</summary><p>A package for companies that combines a team assessment, the executive keynote with a half-day workshop, and follow-up sessions, with the assessment run again after 90 days.</p></details></div></div>
   </section>
 
   <section class="cta-band">
@@ -268,7 +322,7 @@
 <footer>
   <div class="wrap">
     <a class="logo" href="/" aria-label="Back to home"><img src="/img/logo.png" alt="Welton Barbosa" width="900" height="130"></a>
-    <nav aria-label="Footer"><a href="/#book">The Book</a><a href="/consulting/">Consulting</a><a href="/speaking/">Speaking</a><a href="/about/">About</a><a href="/articles/">Articles</a><a href="/profile/">The Assessment</a><a href="/#contact">Contact</a></nav>
+    <nav aria-label="Footer"><a href="/#book">The Book</a><a href="/consulting/">Consulting</a><a href="/speaking/">Speaking</a><a href="/coaches/">For Coaches</a><a href="/about/">About</a><a href="/articles/">Articles</a><a href="/profile/">The Assessment</a><a href="/#contact">Contact</a></nav>
     <div class="social social-sm"><a href="https://www.linkedin.com/in/weltonluizbarbosa/" target="_blank" rel="noopener me" aria-label="Welton Barbosa on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/thehobbyadvantage/" target="_blank" rel="noopener me" aria-label="The Hobby Advantage on Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></div>
     <span>© 2026 Welton Barbosa · Leadership consultant, keynote speaker and author · Dublin · Oslo · Europe</span>
   </div>

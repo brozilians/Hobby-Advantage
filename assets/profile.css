@@ -212,3 +212,11 @@
   .pf-report .pf-duo{grid-template-columns:minmax(0,1fr)}
   .pf-report .pf-row-dim{grid-template-columns:minmax(0,1fr) 2.6em}
 }
+/* after the report: bring this to your team */
+.pf-report .pf-bring{margin-top:36px;padding-top:6px;border-top:1px solid var(--r-line)}
+.pf-report .pf-bring > p{max-width:62ch}
+.pf-report .pf-bring .pf-box{display:grid;gap:10px;align-content:start}
+.pf-report .pf-bring .pf-box p{margin:0}
+.pf-report .pf-bring .btn{justify-self:start;margin-top:4px}
+.pf-report .pf-bring .pf-hintline{margin-top:14px}
+.pf-report .pf-bring a:not(.btn){color:inherit}
